@@ -1,8 +1,11 @@
 # Namecoin journal and result persistence
 
-The internal Go components prepare public transaction validation and journal
-persistence. They are not yet connected to a public signing command or qualified
-native custody flow. A passing portable test does not establish Keychain access,
+The internal Go components provide public transaction validation and journal
+persistence for the explicit `namecoin sign-psbt --process-contract 2` source
+route described in [the native contract](namecoin-native.md). Selector-absent
+commands retain contract 1; process/2 does not enable journal initialization or
+reconciliation. The native custody flow remains unqualified. A passing portable
+test does not establish Keychain access,
 biometric consent, code identity or actual private-operation ordering.
 
 `internal/namecoinjournal` separates public physical records from the confined

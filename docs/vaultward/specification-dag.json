@@ -1,0 +1,708 @@
+{
+  "project": "vaultward",
+  "project_id": "proj_wy7xr6tx2oikyikrxumg67lcte",
+  "baseline_commit": "eb103c8f361ce430589c50b26e42604c43b2e83e",
+  "audit_date": "2026-11-27",
+  "nodes": [
+    {
+      "slug": "authority",
+      "key": "AXIOM-001",
+      "entity_id": "ent_qigan6s3vcs7xj2qaegsmjnhqi",
+      "revision_id": "rev_xa7lxddnwzhnbo27kahb7vuw3q",
+      "path": "docs/vaultward/authority.md",
+      "parents": [],
+      "sha256": "1baf58e29a5ca3b002472c206e04e8f96228b5eacb20943f0bd27341fe0873b3",
+      "title": "Vaultward owner authority and evidence",
+      "maturity": "prose",
+      "sources": [
+        "README.md",
+        "docs/*.md",
+        "UNRESOLVED_QUESTIONS.md"
+      ]
+    },
+    {
+      "slug": "product-authority",
+      "key": "SPEC-001",
+      "entity_id": "ent_qsoe3ky7n5ud65ag7axqzgan6u",
+      "revision_id": "rev_o47e5lrszuhcgyee4uv4hi6kkm",
+      "parents": [
+        "authority"
+      ],
+      "path": "docs/vaultward/specs/product-authority.md",
+      "sha256": "b0282913a5fc4cc401c6aa9c37e8437dbc0abc1b3edf51f0a8e683fe1b11ca69",
+      "title": "Founder product scope and authority boundaries",
+      "maturity": "prose",
+      "sources": [
+        "README.md:343",
+        "docs/keyvault-ssh-new-keys.md:3",
+        "agents/skills/swarma-keyvault/references/nostr.md:65",
+        "interop/multi-use-grants/CONTRACT.md:5"
+      ]
+    },
+    {
+      "slug": "custody-records",
+      "key": "SPEC-002",
+      "entity_id": "ent_mnxqf7ovro3mjhij37hubrku2m",
+      "revision_id": "rev_6zw6xzn7vo3svzduxkc4sbkbdu",
+      "parents": [
+        "product-authority"
+      ],
+      "path": "docs/vaultward/specs/custody-records.md",
+      "sha256": "5f54690b01e9b6e02c83c0a9a9e7a2609d738f0de4e8028a9a20daa229c77008",
+      "title": "P-256 custody, records and generation-bound signer",
+      "maturity": "prose",
+      "sources": [
+        "README.md:1",
+        "agents/skills/swarma-keyvault/references/cli.md",
+        "agents/skills/swarma-keyvault/references/signer-1.md"
+      ]
+    },
+    {
+      "slug": "certificate-codecs",
+      "key": "SPEC-003",
+      "entity_id": "ent_tmkrqtpe3tagb6ajhv2zilt7ce",
+      "revision_id": "rev_yds4u3fj244h56bnnywym5pxay",
+      "parents": [
+        "product-authority"
+      ],
+      "path": "docs/vaultward/specs/certificate-codecs.md",
+      "sha256": "703c1fb7d030ef5bf8b4479138fce2d80afe1ee79b57abf69f152ab36eb2de7a",
+      "title": "Certificate canonical representation and local lifecycle primitives",
+      "maturity": "prose",
+      "sources": [
+        "README.md:343",
+        "README.md:409"
+      ]
+    },
+    {
+      "slug": "weak-email-identities",
+      "key": "SPEC-004",
+      "entity_id": "ent_t7yoc3puwaoivgyn3yruixd3zu",
+      "revision_id": "rev_h55fn3ihof5e6mz62s2nyoly74",
+      "parents": [
+        "product-authority"
+      ],
+      "path": "docs/vaultward/specs/weak-email-identities.md",
+      "sha256": "e532519bbc795b6c5ed789708563f6d74783b99de33cc87558fc45bc995532cd",
+      "title": "Deferred weak and email identity grant profiles",
+      "maturity": "prose",
+      "sources": [
+        "TASK-261104-ovlath README; owner 2026-11-04 follow-up only"
+      ]
+    },
+    {
+      "slug": "ssh-bridge",
+      "key": "SPEC-005",
+      "entity_id": "ent_q4e2yvtnoto6a45ytg2rxk6wae",
+      "revision_id": "rev_5smicey76hlxbllkfkczapkt5y",
+      "parents": [
+        "custody-records"
+      ],
+      "path": "docs/vaultward/specs/ssh-bridge.md",
+      "sha256": "51747db7820e200a3aefcb12b9d6db94a4ae384972814b02652a1f211807eaad",
+      "title": "New-key SSH bridge, confirmation and namespace audit",
+      "maturity": "prose",
+      "sources": [
+        "docs/keyvault-ssh-new-keys.md:18",
+        "docs/keyvault-ssh-new-keys.md:108"
+      ]
+    },
+    {
+      "slug": "kek-broker",
+      "key": "SPEC-006",
+      "entity_id": "ent_liligqet4upvzh5yefmhg4cmim",
+      "revision_id": "rev_ygtinyuzb7vnede4vgd5okn4rq",
+      "parents": [
+        "custody-records"
+      ],
+      "path": "docs/vaultward/specs/kek-broker.md",
+      "sha256": "b0b17485408405fe57002d5fb65500d23a27db7d6e317e3773abfb838ad18889",
+      "title": "kek-1 broker, code identity and service custody",
+      "maturity": "prose",
+      "sources": [
+        "docs/kek.md:1",
+        "docs/kek.md:78",
+        "docs/kek.md:152"
+      ]
+    },
+    {
+      "slug": "nostr-custody",
+      "key": "SPEC-007",
+      "entity_id": "ent_2z7oqknhrk7dkxxnv5cyl22gv4",
+      "revision_id": "rev_a7qfxaykyvqn2hqpqoxkfuciry",
+      "parents": [
+        "custody-records"
+      ],
+      "path": "docs/vaultward/specs/nostr-custody.md",
+      "sha256": "9b03f5b91e6fd905767d3743b8464bac98923dea34e5623a2776c495b0591c48",
+      "title": "Legacy Nostr BIP-340 custody and public verification",
+      "maturity": "prose",
+      "sources": [
+        "docs/nostr.md:1",
+        "agents/skills/swarma-keyvault/references/nostr.md:80"
+      ]
+    },
+    {
+      "slug": "typed-issuance",
+      "key": "SPEC-008",
+      "entity_id": "ent_z4qidiyz6i6aziir7w2xyiwfj4",
+      "revision_id": "rev_5ifodzi7rb2cw3akjfnc4yj7pm",
+      "parents": [
+        "custody-records",
+        "certificate-codecs"
+      ],
+      "path": "docs/vaultward/specs/typed-issuance.md",
+      "sha256": "9a2e542dbe7fb7ddc8dac9a387395bd37968d2adfc0c49e50829bd09d8dd594f",
+      "title": "Typed repository owner issuance and exact review",
+      "maturity": "prose",
+      "sources": [
+        "README.md:486",
+        "agents/skills/swarma-keyvault/references/grants.md:1"
+      ]
+    },
+    {
+      "slug": "owner-document",
+      "key": "SPEC-009",
+      "entity_id": "ent_ljjaoyxb6qjhtwdwohhk7oepoq",
+      "revision_id": "rev_5tz6kjzreryrsi23srywitl3ry",
+      "parents": [
+        "custody-records"
+      ],
+      "path": "docs/vaultward/specs/owner-document.md",
+      "sha256": "a38d882ced5c9e2128066963d19c0456dce53e061859d66339477489cd891f47",
+      "title": "Exact UTF-8 owner-document review and signing",
+      "maturity": "prose",
+      "sources": [
+        "docs/owner-document-signing.md:1"
+      ]
+    },
+    {
+      "slug": "typed-release-signer",
+      "key": "SPEC-010",
+      "entity_id": "ent_ijnqlz7klbfrlk3qixmgfld7x4",
+      "revision_id": "rev_zonnymzctvtxkgsa7eug65bwja",
+      "parents": [
+        "product-authority",
+        "custody-records"
+      ],
+      "path": "docs/vaultward/specs/typed-release-signer.md",
+      "sha256": "b55b15a1c5cb242a730b70533444d4295145732662a0540ca568fb4ecd72570c",
+      "title": "Future repository-bound reproducible release signer",
+      "maturity": "prose",
+      "sources": [
+        ".temp/startup-261031/release-signer-requirements-r1.md; 2026-10-30 requirements projection"
+      ]
+    },
+    {
+      "slug": "certificate-pinned-access-idea",
+      "key": "SPEC-011",
+      "entity_id": "ent_ouibb2zymyccpfs4cm6mhthor4",
+      "revision_id": "rev_p4v6r2bbnzh6vjyanqfeuwy27m",
+      "parents": [
+        "custody-records"
+      ],
+      "path": "docs/vaultward/specs/certificate-pinned-access-idea.md",
+      "sha256": "e21066a421e4dc7fa504b63f43f48fdbedb1722e775425532a42ff9016fa4735",
+      "title": "Parked certificate-pinned key-access idea",
+      "maturity": "prose",
+      "sources": [
+        "TASK-261112-m6nxv0 README; owner 2026-11-11 decision d313"
+      ]
+    },
+    {
+      "slug": "local-grant-facade-provider",
+      "key": "SPEC-012",
+      "entity_id": "ent_xsok2lgztfiqcy65mfxwo6axsq",
+      "revision_id": "rev_la4kdgdadfi6glethzkglksa3m",
+      "parents": [
+        "product-authority",
+        "certificate-codecs"
+      ],
+      "path": "docs/vaultward/specs/local-grant-facade-provider.md",
+      "sha256": "a971a85a1761d16113cc018e1b266dc8a337a33cb7b7fd25142f601760f6f121",
+      "title": "Always-local grant store, agent facade, sync provider and audit architecture",
+      "maturity": "prose",
+      "sources": [
+        "PRIMARY-GOAL-261031-z1h9ch revisions 1,8,9",
+        ".temp/startup-261031/matrix-grants-meta-concept-r1.md",
+        "README founder requirements 2026-10-31"
+      ]
+    },
+    {
+      "slug": "agent-nostr",
+      "key": "SPEC-013",
+      "entity_id": "ent_rvvagehsxrpn6gas6zjl5gmb6y",
+      "revision_id": "rev_waqma7rfonbbf6m7tvbw5wgewq",
+      "parents": [
+        "nostr-custody"
+      ],
+      "path": "docs/vaultward/specs/agent-nostr.md",
+      "sha256": "d6e6c14711cb10ff13f3d558534c2438ca2373b1dab8e3c34fc911ef43ff74c5",
+      "title": "Manager-issued agent Nostr identity enrollment",
+      "maturity": "prose",
+      "sources": [
+        "agents/skills/swarma-keyvault/references/nostr.md:3"
+      ]
+    },
+    {
+      "slug": "mnemonic-recovery",
+      "key": "SPEC-014",
+      "entity_id": "ent_no2byzn2maqufrt5ies5t6yimy",
+      "revision_id": "rev_n5j7cd55xv3f3tk6ndlziiheei",
+      "parents": [
+        "nostr-custody"
+      ],
+      "path": "docs/vaultward/specs/mnemonic-recovery.md",
+      "sha256": "f507128f9967fb45e8b66a6f2efe6429bf31807efcb0cfd9a223d9670760a8da",
+      "title": "Attended dual-purpose mnemonic recovery and seed release",
+      "maturity": "prose",
+      "sources": [
+        "docs/recovery.md:1",
+        "docs/recovery.md:62",
+        "docs/recovery.md:201"
+      ]
+    },
+    {
+      "slug": "local-mediation",
+      "key": "SPEC-015",
+      "entity_id": "ent_r4cfip3ddzxuaya5x4hukr3tny",
+      "revision_id": "rev_74xihkpjabtkzchueq4iojrhd4",
+      "parents": [
+        "typed-issuance"
+      ],
+      "path": "docs/vaultward/specs/local-mediation.md",
+      "sha256": "8ac73ba6cd8a23e8b24478376e6fb6e97a5802c5d1f27e418acc9cd9e324a72b",
+      "title": "Local repository mediation, durable holds and provider observations",
+      "maturity": "prose",
+      "sources": [
+        "README.md:532",
+        "docs/local-provider-attempts.md:1"
+      ]
+    },
+    {
+      "slug": "mu-wire-issuance",
+      "key": "SPEC-016",
+      "entity_id": "ent_jvapkehi7j3aul4zoexxaenvgu",
+      "revision_id": "rev_66m2564gonqvfx2crdelihhi44",
+      "parents": [
+        "typed-issuance"
+      ],
+      "path": "docs/vaultward/specs/mu-wire-issuance.md",
+      "sha256": "e55001140fcb2ecbf43eef13b344d8f7f1f3695321791f8e201a2936060972aa",
+      "title": "Multi-use grant wire and cross-platform issuance r8.2",
+      "maturity": "prose",
+      "sources": [
+        "interop/multi-use-grants/CONTRACT.md:31",
+        "interop/multi-use-grants/CONTRACT.md:57",
+        "agents/skills/swarma-keyvault/references/multi-use.md"
+      ]
+    },
+    {
+      "slug": "root-storage-acl",
+      "key": "SPEC-017",
+      "entity_id": "ent_ldstpecg5touekymsjyzsiaedu",
+      "revision_id": "rev_oyyrfzwv5shol4i3pacygflsuu",
+      "parents": [
+        "mnemonic-recovery"
+      ],
+      "path": "docs/vaultward/specs/root-storage-acl.md",
+      "sha256": "ef882c00cbd9d301926df08c944e6da7fc2d9c2c741c016eea2714fbdd89268a",
+      "title": "Root-grants storage ACL allowlist and qualification",
+      "maturity": "prose",
+      "sources": [
+        "docs/root-storage-acl-policy.md:10",
+        "UNRESOLVED_QUESTIONS.md:3"
+      ]
+    },
+    {
+      "slug": "a2a-mediation",
+      "key": "SPEC-018",
+      "entity_id": "ent_juh4b6i77itxowdr3k2uhz2ulq",
+      "revision_id": "rev_lka26g6siewz2fhadycyttdfhm",
+      "parents": [
+        "typed-issuance",
+        "local-mediation"
+      ],
+      "path": "docs/vaultward/specs/a2a-mediation.md",
+      "sha256": "77eec1c5a2649c0d018b2df032af17e7c96d0b80e0f35e94436799323c2078ad",
+      "title": "Application-key a2a original-event verification and execution",
+      "maturity": "prose",
+      "sources": [
+        "README.md:725",
+        "agents/skills/swarma-keyvault/references/a2a.md"
+      ]
+    },
+    {
+      "slug": "namecoin-signing",
+      "key": "SPEC-019",
+      "entity_id": "ent_ap3mmlwuv3awk4wddt4qlviube",
+      "revision_id": "rev_sdfkqjq64qogoxqlthrha4ttri",
+      "parents": [
+        "mnemonic-recovery",
+        "custody-records"
+      ],
+      "path": "docs/vaultward/specs/namecoin-signing.md",
+      "sha256": "367f92f2dd7bff97abde5f9ae633c4ba5aa0857c302d21bcb1889f7f38b19b58",
+      "title": "Namecoin process2 paired custody and native transaction review",
+      "maturity": "prose",
+      "sources": [
+        "README.md:313",
+        "docs/namecoin-native.md:1",
+        "docs/namecoin-native.md:61"
+      ]
+    },
+    {
+      "slug": "agent-enrollment",
+      "key": "SPEC-020",
+      "entity_id": "ent_o5mlfll2tgqfidcu5gmssdzz3m",
+      "revision_id": "rev_23uy6lys4wozveif7udumbjuwi",
+      "parents": [
+        "product-authority",
+        "custody-records",
+        "agent-nostr"
+      ],
+      "path": "docs/vaultward/specs/agent-enrollment.md",
+      "sha256": "9aa4627b9fd5b63bd2c947172962662b1f19de1c8f723fd006c97f2325729a75",
+      "title": "Owner-authorized agent registration and request-key enrollment proposal",
+      "maturity": "prose",
+      "sources": [
+        "docs/agent-enrollment.md:1",
+        "UNRESOLVED_QUESTIONS.md:26"
+      ]
+    },
+    {
+      "slug": "nostr-delegation",
+      "key": "SPEC-021",
+      "entity_id": "ent_6xfjpael7x5wsx7kkxp3gvnncy",
+      "revision_id": "rev_5corc5dujqxkpxflll3r2rhdue",
+      "parents": [
+        "agent-nostr",
+        "mu-wire-issuance"
+      ],
+      "path": "docs/vaultward/specs/nostr-delegation.md",
+      "sha256": "5dcab400414847244824b9766b89f317c375b9d5f1202c43cd434dc284d99f0a",
+      "title": "Protected Nostr delegation contract and receiver seam",
+      "maturity": "prose",
+      "sources": [
+        "TASK-261110-hmpfvx README; dated owner 2026-11-10",
+        "TASK-261110-zxq4bt README; root amendment r3"
+      ]
+    },
+    {
+      "slug": "generic-seed-owner-config",
+      "key": "SPEC-022",
+      "entity_id": "ent_dqgfirh54vlxz2uhpnyccumt5u",
+      "revision_id": "rev_eb4twfsbgsvovyj2grsb4msrt4",
+      "parents": [
+        "mnemonic-recovery"
+      ],
+      "path": "docs/vaultward/specs/generic-seed-owner-config.md",
+      "sha256": "23d459269876646ac9d6da45eb839da5bec1ed0d7d2683db7cffe4294e02c8f5",
+      "title": "Reusable per-purpose seed utility and explicitly configured grant owner",
+      "maturity": "prose",
+      "sources": [
+        "TASK-261110-tjevti README; owner 2026-11-10",
+        "TASK-261110-qip5wm README",
+        "PRIMARY-GOAL-261031-z1h9ch revision 8"
+      ]
+    },
+    {
+      "slug": "mu-receiver-revocation",
+      "key": "SPEC-023",
+      "entity_id": "ent_4rwar2qfvxclh7m3avx6upbs7m",
+      "revision_id": "rev_rr4sep67rpsateapgl64vsx4gy",
+      "parents": [
+        "mu-wire-issuance",
+        "a2a-mediation"
+      ],
+      "path": "docs/vaultward/specs/mu-receiver-revocation.md",
+      "sha256": "dad6eb7ffc4b60e0aac22ec7ac92edf2f8a2db5112dd343317c74f76d3d4bd0e",
+      "title": "Multi-use receiver, revocation continuity and replay accounting",
+      "maturity": "prose",
+      "sources": [
+        "interop/multi-use-grants/CONTRACT.md:117",
+        "interop/multi-use-grants/CONTRACT.md:144",
+        "docs/linux-receiver.md:1"
+      ]
+    },
+    {
+      "slug": "reviewed-session",
+      "key": "SPEC-024",
+      "entity_id": "ent_6kbioeeaj6cu2o2zf7ecquruem",
+      "revision_id": "rev_byw6o54aqqv3crxes3bkpfyzfu",
+      "parents": [
+        "typed-issuance",
+        "a2a-mediation",
+        "mu-wire-issuance"
+      ],
+      "path": "docs/vaultward/specs/reviewed-session.md",
+      "sha256": "c17cc33ab21bd9dfed3a7ccba176930a96381709fca6ccf3063f1f294e242ede",
+      "title": "Reviewed signing session and authenticated transport handoff",
+      "maturity": "prose",
+      "sources": [
+        "docs/so59uu-source-r2.md:1",
+        "docs/so59uu-source-r2.md:58"
+      ]
+    },
+    {
+      "slug": "namecoin-journal-adoption",
+      "key": "SPEC-025",
+      "entity_id": "ent_lqvatmrenltdip5cotpqamyn6i",
+      "revision_id": "rev_a4cqjwvc57s6pdmk7d7shzsjae",
+      "parents": [
+        "namecoin-signing"
+      ],
+      "path": "docs/vaultward/specs/namecoin-journal-adoption.md",
+      "sha256": "789573ec40e2871c91a8ae56e6ed349da81f5067cca42f4d9dbb772cc25bf730",
+      "title": "Namecoin protected journal, exclusion and sole-principal adoption",
+      "maturity": "prose",
+      "sources": [
+        "docs/namecoin-journal.md:14",
+        "docs/namecoin-native.md:27",
+        "docs/namecoin-native.md:96",
+        "docs/namecoin-native.md:336"
+      ]
+    },
+    {
+      "slug": "namecoin-lab-projections",
+      "key": "SPEC-026",
+      "entity_id": "ent_v3qmotyeepteae5vjl75chmnf4",
+      "revision_id": "rev_qwiudidwimiptlc7j6flnikcfy",
+      "parents": [
+        "namecoin-signing",
+        "certificate-codecs"
+      ],
+      "path": "docs/vaultward/specs/namecoin-lab-projections.md",
+      "sha256": "509b8e99d831cb26ea4b85fc689ab377db73c7b1a72b2af5c7c2727ce92569e8",
+      "title": "Namecoin lab exact JSON projections and trust-contract receipt windows",
+      "maturity": "prose",
+      "sources": [
+        "README.md:706",
+        "README.md:903"
+      ]
+    },
+    {
+      "slug": "matrix-e2ee-qualification",
+      "key": "SPEC-027",
+      "entity_id": "ent_whlhsobxotke3hcp4q5ubv6tnu",
+      "revision_id": "rev_byhxrdrola5me7zqlndh7m56xa",
+      "parents": [
+        "product-authority",
+        "a2a-mediation"
+      ],
+      "path": "docs/vaultward/specs/matrix-e2ee-qualification.md",
+      "sha256": "4ef2442f372d9c3acd9d25fadf1b825f403dc6ee9198c5d361da58f6bbd23a23",
+      "title": "Encrypted Matrix sender proof and Claude/Codex effect qualification",
+      "maturity": "prose",
+      "sources": [
+        "PRIMARY-GOAL-261031-z1h9ch revisions 1,8,9",
+        ".temp/startup-261031/matrix-grants-meta-concept-r1.md"
+      ]
+    },
+    {
+      "slug": "biometric-grant-root-v2",
+      "key": "SPEC-028",
+      "entity_id": "ent_nmo765gy2givsuxs4ik5kuokw4",
+      "revision_id": "rev_v37ioaqumwjxzg3rh3jw2n7xcq",
+      "parents": [
+        "nostr-delegation",
+        "custody-records"
+      ],
+      "path": "docs/vaultward/specs/biometric-grant-root-v2.md",
+      "sha256": "fdf3b882ea36cf654a12f958c7af1d3f26d702c20cc80a0d3d6389f623122025",
+      "title": "Touch-ID-only P-256 protected grant root successor",
+      "maturity": "prose",
+      "sources": [
+        "TASK-261110-zxq4bt README",
+        ".task-board/.resources/TASK-261110-zxq4bt/keeper-touchid-root-amendment-r3.md; 2026-11-10 owner amendment"
+      ]
+    },
+    {
+      "slug": "recovery-root-grants-leaf",
+      "key": "SPEC-029",
+      "entity_id": "ent_rodq4cgagkgwrqaugj36gf7dky",
+      "revision_id": "rev_oavbrspqlocrfdtottqjrpovxa",
+      "parents": [
+        "mnemonic-recovery",
+        "root-storage-acl"
+      ],
+      "path": "docs/vaultward/specs/recovery-root-grants-leaf.md",
+      "sha256": "51a003aec41f3b251b662d45fe4a6479519d54412715a59218bbf111176b8462",
+      "title": "Same-mnemonic third root-grants leaf and typed private operations",
+      "maturity": "prose",
+      "sources": [
+        "TASK-261112-fvc5zf README; owner d315 dated 2026-11-12",
+        "TASK-261112-oqn57f README",
+        "internal/keyvault/testdata/recovery/root-grants-vectors.md",
+        "internal/keyvault/testdata/recovery/root-grants-records.md",
+        "internal/keyvault/testdata/recovery/root-grants-private.md",
+        "docs/recovery.md",
+        "docs/root-storage-acl-policy.md",
+        "README.md; cmd/mac-keyvault/recovery_root_grants.go"
+      ]
+    },
+    {
+      "slug": "linux-evidence",
+      "key": "SPEC-030",
+      "entity_id": "ent_oovqr4nvyyxjl6nk7ba7464pce",
+      "revision_id": "rev_ufi5sl76xihebvy63jj64rdfuu",
+      "parents": [
+        "mu-wire-issuance",
+        "mu-receiver-revocation"
+      ],
+      "path": "docs/vaultward/specs/linux-evidence.md",
+      "sha256": "258e4b222e3d0d392e1ed71f4c21db606abdc900197f535549580547f5385ea3",
+      "title": "Linux Ed25519 evidence and application-source composition",
+      "maturity": "prose",
+      "sources": [
+        "docs/linux-a2a-key-evidence.md:28",
+        "docs/linux-application-source.md:1"
+      ]
+    },
+    {
+      "slug": "publisher-admission",
+      "key": "SPEC-031",
+      "entity_id": "ent_fwylyarysn5gqkwrqgtesg3vw4",
+      "revision_id": "rev_32oectgdh7munpwopd4tdt4rzm",
+      "parents": [
+        "mu-receiver-revocation",
+        "custody-records"
+      ],
+      "path": "docs/vaultward/specs/publisher-admission.md",
+      "sha256": "d43acccff963a5616766cd2664abb911233e156d91fd7a28998db79626c3f0d9",
+      "title": "Publisher original-message admission and private-entry fence",
+      "maturity": "prose",
+      "sources": [
+        "docs/publisher-caller-admission.md:23",
+        "docs/publisher-caller-admission.md:146"
+      ]
+    },
+    {
+      "slug": "matrix-master-owner-root",
+      "key": "SPEC-032",
+      "entity_id": "ent_6vbe3imoeaot6ldwab23bs64j4",
+      "revision_id": "rev_zef2iiivqexijcxwdcksheothe",
+      "parents": [
+        "matrix-e2ee-qualification"
+      ],
+      "path": "docs/vaultward/specs/matrix-master-owner-root.md",
+      "sha256": "77741d341ffafb451bd389e24614179e94cd26a0bf1bdbc130eb87b20e114cd4",
+      "title": "One-year owner authority design on Matrix cross-signing master identity",
+      "maturity": "prose",
+      "sources": [
+        "TASK-261104-l2fkt1 README; dated owner 2026-11-04",
+        "PRIMARY-GOAL-261031-z1h9ch revisions 8,9"
+      ]
+    },
+    {
+      "slug": "child-only-issuer",
+      "key": "SPEC-033",
+      "entity_id": "ent_mlyrij76tgglpelckvbg7pdmae",
+      "revision_id": "rev_hd4vqhhnhlulc7gfqal5uym34m",
+      "parents": [
+        "product-authority",
+        "recovery-root-grants-leaf"
+      ],
+      "path": "docs/vaultward/specs/child-only-issuer.md",
+      "sha256": "c2aa0f9336a07cd2e9a5eb031dc1e2b00f51640a876c3ffebef23f78e9836316",
+      "title": "Dedicated child-rights issuer under separate macOS user",
+      "maturity": "prose",
+      "sources": [
+        ".task-board/.resources/TASK-261115-jr1rmx/CHILD-SIGNER-OWNER-DECISION-ADDENDUM-r1-122.md; d451 dated 2026-11-17",
+        ".temp/TASK-261117-a1ea8y/child-signer-answer-122.md"
+      ]
+    },
+    {
+      "slug": "root-trust-countersign-successor",
+      "key": "SPEC-034",
+      "entity_id": "ent_2fcdmdvsxuzk6nd562whxx445i",
+      "revision_id": "rev_lzewedryfshu2iiwse7uus3x6i",
+      "parents": [
+        "recovery-root-grants-leaf",
+        "namecoin-lab-projections"
+      ],
+      "path": "docs/vaultward/specs/root-trust-countersign-successor.md",
+      "sha256": "2a3f2b3334ee26d269d2c699186efe338858a4032b7bdab066527ea80cb32329",
+      "title": "Pending root trust-contract countersign successor",
+      "maturity": "prose",
+      "sources": [
+        ".temp/TASK-261115-tywzr1/trust-countersign-r3-23/R3-SOURCE-CONTRACT.md"
+      ]
+    },
+    {
+      "slug": "verification-view",
+      "key": "SPEC-035",
+      "entity_id": "ent_mse2rzjzrw3tua5sqjgygwhwum",
+      "revision_id": "rev_nygrgwyvgk5a77ibjaxj2y5uxq",
+      "parents": [
+        "linux-evidence",
+        "mu-receiver-revocation"
+      ],
+      "path": "docs/vaultward/specs/verification-view.md",
+      "sha256": "0ad9709766c5cb3ef9274efdde2cfb802f4fa91c85b485c31270ba47587c5117",
+      "title": "Bounded verification view, atomic plans and final admission fence",
+      "maturity": "prose",
+      "sources": [
+        "docs/linux-verification-state-safeguards.md:22",
+        "docs/linux-verification-provider-view.md:1"
+      ]
+    },
+    {
+      "slug": "child-source-integration",
+      "key": "SPEC-036",
+      "entity_id": "ent_7pvhekwfwrv67u2x3sdmdg6chi",
+      "revision_id": "rev_xtlf64nqygqlmnndxicg3pvjrm",
+      "parents": [
+        "child-only-issuer",
+        "agent-enrollment"
+      ],
+      "path": "docs/vaultward/specs/child-source-integration.md",
+      "sha256": "346838268b38001f16b6ef223b2c59612266dc75b10dc1afe78af62cdb3d385f",
+      "title": "Open child-grant v4 source and host/custody integration register",
+      "maturity": "prose",
+      "sources": [
+        ".temp/TASK-261115-jr1rmx/checks/source-contract-proposals-D1-D3.md; proposed 2026-11-17 baseline 0.1.57"
+      ]
+    },
+    {
+      "slug": "grant-artifact-signing",
+      "key": "SPEC-037",
+      "entity_id": "ent_nolehfqdxqeocsywpuy7jz6dhu",
+      "revision_id": "rev_z5xz2dd4nzw5a6t24gjdeflhny",
+      "parents": [
+        "child-only-issuer",
+        "typed-release-signer"
+      ],
+      "path": "docs/vaultward/specs/grant-artifact-signing.md",
+      "sha256": "df09ed4603416d1d7a414088475facc5d83fb01c41c89aef188a8e01c15d6bb4",
+      "title": "Deferred owner-grant artifact signing after child issuer",
+      "maturity": "prose",
+      "sources": [
+        "TASK-261117-wu1a3x README; owner 2026-11-17 12:4xZ",
+        "CHILD-SIGNER-OWNER-DECISION-ADDENDUM-r1-122 section Separate subsequent unit"
+      ]
+    },
+    {
+      "slug": "qualification-ci",
+      "key": "SPEC-038",
+      "entity_id": "ent_uf5sx6kbuo23wzuev7bx6zamfa",
+      "revision_id": "rev_l22mxt2qa4bm2xxnvkc5fzadxm",
+      "parents": [
+        "custody-records",
+        "root-storage-acl",
+        "namecoin-journal-adoption",
+        "verification-view"
+      ],
+      "path": "docs/vaultward/specs/qualification-ci.md",
+      "sha256": "87f752a6f985e9e5d2371caa07e9328222f9d7a4a51620b693b3000ef35da224",
+      "title": "Conformance, confinement, native qualification and release hygiene",
+      "maturity": "prose",
+      "sources": [
+        "README.md:20",
+        "docs/lab-testing.md:1",
+        "docs/keyvault-ssh-new-keys.md:347",
+        "LOGBOOK.md:6"
+      ]
+    }
+  ]
+}

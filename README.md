@@ -1,5 +1,9 @@
 # swarma-keyvault
 
+Vaultward is the product name. The [specification DAG](docs/vaultward/README.md)
+indexes founder requirements, supported contracts and open qualification gates
+in the Vaultward Axiloom knowledge dimension.
+
 macOS key custody and narrow signing/KEK interfaces, extracted from the published
 `relux-works/mac-infra` component at `3e9ee3e749f3ef8b6f6d4f188c39bb8207efa337`.
 The current source candidate retains P-256 key custody, the paired Secure Enclave

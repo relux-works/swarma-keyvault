@@ -267,12 +267,15 @@ go run ./tools/recoverybuild --out /absolute/new/ignored/build-directory
 ```
 
 The Go tool builds/signs the helper first, embeds its exact cdhash into the
-vault, and signs both ad hoc with hardened runtime. Its manifest records the
+vault, and signs both with hardened runtime using the fixed Apple Development
+certificate and role requirements in `internal/codesignpolicy`. Its manifest records
 source head/tree, tool versions, SHA-256, cdhash, flags and empty entitlements;
 `build.log` retains build diagnostics in that new directory. The tool refuses
 an existing output directory and performs no installation or custody operation.
-There is no code-signing certificate/private key or TeamIdentifier in this
-ad-hoc route. A changed executable is a new code identity; later adoption needs
+The builder verifies strict signatures, designated requirements and the pinned
+leaf certificate; it has no ad-hoc release fallback. Certificate renewal needs
+a reviewed policy update. A changed executable is a new code identity; later adoption
+needs
 an attended plan preserving the sole-application ACL. Never replace old trusted
 binaries, expand the application list or retry a denial under weaker policy.
 

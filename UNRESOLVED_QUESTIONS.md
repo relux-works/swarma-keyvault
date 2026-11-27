@@ -1,5 +1,19 @@
 # Unresolved questions
 
+The [Vaultward specification DAG](docs/vaultward/README.md) is the complete
+cross-domain inventory. Its numbered `[open]` rules preserve pending owner/source
+decisions, parked ideas and qualification gaps. Recording them as knowledge does
+not approve their implementation or authorize custody operations.
+
+Broader unfinished requirements include the complete local certificate facade
+and provider sync; encrypted Matrix DM/group qualification through both runtimes;
+the Matrix master-key owner root; protected Linux evidence/time/rollback providers;
+native publisher caller admission; reviewed-session integration; the separate-user
+child issuer and its source contracts; and future typed release/artifact signing.
+These are separate from the implemented narrow profiles and remain gated by
+their individual specifications. The recovered founder directions and proposal
+status are retained in [the founder inventory](docs/vaultward/founder-requirements.md).
+
 ## Root storage ACL forms: decided, with what remains open
 
 The owner and writer ACL forms are an explicit allowlist taken from attended native
