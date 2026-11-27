@@ -6,3 +6,5 @@
 .claude/
 .local/
 .planning/
+.axiloom.json
+.ctx/
