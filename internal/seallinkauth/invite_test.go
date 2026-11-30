@@ -160,6 +160,15 @@ func TestInviteGoldenNegativeVectors(t *testing.T) {
 		if _, err := VerifyInvite([]byte(n.Token), InviteVerifyOptions{}); refusalCode(err) != n.Code {
 			t.Errorf("%s (%s): got %v want %s", n.Case, n.Why, err, n.Code)
 		}
+		if n.Case == "role-superadmin" || n.Case == "level-superadmin" {
+			if _, err := VerifyInvite([]byte(n.Token), InviteVerifyOptions{AllowSuperadmin: true}); err != nil {
+				t.Errorf("%s with AllowSuperadmin: %v", n.Case, err)
+			}
+		} else if n.Case == "role-guest" || n.Case == "level-bad-slug" || n.Case == "role-bad-slug" {
+			if _, err := VerifyInvite([]byte(n.Token), InviteVerifyOptions{AllowSuperadmin: true}); refusalCode(err) != n.Code {
+				t.Errorf("%s with AllowSuperadmin: got %v want %s", n.Case, err, n.Code)
+			}
+		}
 	}
 }
 
@@ -246,6 +255,22 @@ func TestSignInviteRoundTrip(t *testing.T) {
 		"role admin": {keySpec{purpose: "seallink-auth", meta: authMeta("id/a1exis")}, func() InviteDraft {
 			d := baseInvite("id/a1exis")
 			d.Role, d.Level = InviteRoleAdmin, "admin"
+			return d
+		}},
+		"named role presets": {keySpec{purpose: "seallink-auth", meta: authMeta("id/a1exis")}, func() InviteDraft {
+			d := baseInvite("id/a1exis")
+			d.Level, d.Role = "contributor", "project_maintainer"
+			return d
+		}},
+		"viewer preset": {keySpec{purpose: "seallink-auth", meta: authMeta("id/a1exis")}, func() InviteDraft {
+			d := baseInvite("id/a1exis")
+			d.Level, d.Role = "viewer", "user"
+			return d
+		}},
+		"preset length bounds": {keySpec{purpose: "seallink-auth", meta: authMeta("")}, func() InviteDraft {
+			d := baseInvite("id/a1exis")
+			d.Level = "a"
+			d.Role = "a" + strings.Repeat("b0_-", 7) + "cde" // 32 chars
 			return d
 		}},
 		"dimensions and iss_sub": {keySpec{purpose: "seallink-auth", meta: authMeta("")}, func() InviteDraft {
@@ -485,12 +510,24 @@ func TestSignInviteDraftRefusals(t *testing.T) {
 		opts InviteSignOptions
 		code string
 	}{
-		"single_use false":    {func(d *InviteDraft) { d.SingleUse, d.SingleUseSet = false, true }, InviteSignOptions{}, inv},
-		"level owner":         {func(d *InviteDraft) { d.Level = "owner" }, InviteSignOptions{}, inv},
-		"role guest":          {func(d *InviteDraft) { d.Role = "guest" }, InviteSignOptions{}, inv},
-		"empty dimensions":    {func(d *InviteDraft) { d.Dimensions = []string{} }, InviteSignOptions{}, inv},
-		"unsorted dimensions": {func(d *InviteDraft) { d.Dimensions = []string{"taskboard", "knowledge"} }, InviteSignOptions{}, inv},
-		"dup dimensions":      {func(d *InviteDraft) { d.Dimensions = []string{"knowledge", "knowledge"} }, InviteSignOptions{}, inv},
+		"single_use false":         {func(d *InviteDraft) { d.SingleUse, d.SingleUseSet = false, true }, InviteSignOptions{}, inv},
+		"level uppercase":          {func(d *InviteDraft) { d.Level = "Owner" }, InviteSignOptions{}, inv},
+		"level starts digit":       {func(d *InviteDraft) { d.Level = "1read" }, InviteSignOptions{}, inv},
+		"level starts dash":        {func(d *InviteDraft) { d.Level = "-read" }, InviteSignOptions{}, inv},
+		"level starts underscore":  {func(d *InviteDraft) { d.Level = "_read" }, InviteSignOptions{}, inv},
+		"level dot":                {func(d *InviteDraft) { d.Level = "read.only" }, InviteSignOptions{}, inv},
+		"level slash":              {func(d *InviteDraft) { d.Level = "read/only" }, InviteSignOptions{}, inv},
+		"level 33 chars":           {func(d *InviteDraft) { d.Level = "a" + strings.Repeat("b", 32) }, InviteSignOptions{}, inv},
+		"role uppercase":           {func(d *InviteDraft) { d.Role = "Admin" }, InviteSignOptions{}, inv},
+		"role starts digit":        {func(d *InviteDraft) { d.Role = "1admin" }, InviteSignOptions{}, inv},
+		"role 33 chars":            {func(d *InviteDraft) { d.Role = "a" + strings.Repeat("r", 32) }, InviteSignOptions{}, inv},
+		"role guest":               {func(d *InviteDraft) { d.Role = "guest" }, InviteSignOptions{}, inv},
+		"role guest allow super":   {func(d *InviteDraft) { d.Role = "guest" }, InviteSignOptions{AllowSuperadmin: true}, inv},
+		"role superadmin default":  {func(d *InviteDraft) { d.Role = "superadmin" }, InviteSignOptions{}, inv},
+		"level superadmin default": {func(d *InviteDraft) { d.Level = "superadmin" }, InviteSignOptions{}, inv},
+		"empty dimensions":         {func(d *InviteDraft) { d.Dimensions = []string{} }, InviteSignOptions{}, inv},
+		"unsorted dimensions":      {func(d *InviteDraft) { d.Dimensions = []string{"taskboard", "knowledge"} }, InviteSignOptions{}, inv},
+		"dup dimensions":           {func(d *InviteDraft) { d.Dimensions = []string{"knowledge", "knowledge"} }, InviteSignOptions{}, inv},
 		"65 dimensions": {func(d *InviteDraft) {
 			for i := 0; i < 65; i++ {
 				d.Dimensions = append(d.Dimensions, fmt.Sprintf("d%03d", i))
@@ -535,6 +572,47 @@ func TestSignInviteDraftRefusals(t *testing.T) {
 	day.Exp = day.Iat + MaxInviteTTL
 	if _, err := SignInvite(testManager(backend), addr, day, InviteSignOptions{}); err != nil || backend.signs != 2 {
 		t.Fatalf("24h: %v", err)
+	}
+}
+
+// superadmin in either level or role is refused by default on both sign
+// (with zero store calls) and verify; explicit AllowSuperadmin admits both
+// and surfaces superadmin clearly in the presence prompt.
+func TestSignAndVerifyInviteSuperadminPolicy(t *testing.T) {
+	for name, tc := range map[string]struct {
+		level, role, wantBracket string
+	}{
+		"role superadmin":  {"admin", InviteRoleSuperadmin, "[admin+superadmin]"},
+		"level superadmin": {InviteRoleSuperadmin, InviteRoleUser, "[superadmin]"},
+		"both superadmin":  {InviteRoleSuperadmin, InviteRoleSuperadmin, "[superadmin+superadmin]"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			backend := newFakeBackend()
+			addr, _ := backend.addKey(t, keySpec{purpose: "seallink-auth", meta: authMeta("id/a1exis")})
+			draft := baseInvite("id/a1exis")
+			draft.Level, draft.Role = tc.level, tc.role
+			digests := 0
+			_, err := SignInvite(testManager(backend), addr, draft, InviteSignOptions{
+				OnDigest: func([]byte, InvitePayload, string) { digests++ },
+			})
+			if refusalCode(err) != CodeChallengeInvalid || backend.lists != 0 || backend.signs != 0 || digests != 0 {
+				t.Fatalf("default sign: %v lists=%d signs=%d digests=%d", err, backend.lists, backend.signs, digests)
+			}
+			out, err := SignInvite(testManager(backend), addr, draft, InviteSignOptions{AllowSuperadmin: true})
+			if err != nil || backend.signs != 1 {
+				t.Fatalf("opt-in sign: %v signs=%d", err, backend.signs)
+			}
+			if !strings.Contains(out.Description, " "+tc.wantBracket+" 1h") {
+				t.Fatalf("prompt %q missing %s", out.Description, tc.wantBracket)
+			}
+			if _, err := VerifyInvite([]byte(out.Token), InviteVerifyOptions{}); refusalCode(err) != CodeChallengeInvalid {
+				t.Fatalf("default verify: %v", err)
+			}
+			verified, err := VerifyInvite([]byte(out.Token), InviteVerifyOptions{AllowSuperadmin: true})
+			if err != nil || verified.Payload.Level != tc.level || verified.Payload.Role != tc.role {
+				t.Fatalf("opt-in verify: %v %+v", err, verified.Payload)
+			}
+		})
 	}
 }
 
@@ -589,6 +667,14 @@ func TestParseInviteDraft(t *testing.T) {
 	if err != nil || !full.SingleUseSet || !full.SingleUse || full.Role != "admin" || len(full.Dimensions) != 2 || full.JTI != invJTI || full.IssSub != "s" {
 		t.Fatalf("full draft: %+v %v", full, err)
 	}
+	preset, err := ParseInviteDraft([]byte(strings.Replace(with(`"role": "project_maintainer"`), `"write"`, `"contributor"`, 1)))
+	if err != nil || preset.Level != "contributor" || preset.Role != "project_maintainer" {
+		t.Fatalf("preset draft: %+v %v", preset, err)
+	}
+	superDraft, err := ParseInviteDraft([]byte(with(`"role": "superadmin"`)))
+	if err != nil || superDraft.Role != InviteRoleSuperadmin {
+		t.Fatalf("superadmin draft should parse so SignInvite enforces AllowSuperadmin: %+v %v", superDraft, err)
+	}
 	for name, bad := range map[string]string{
 		"single_use false":    with(`"single_use": false`),
 		"single_use string":   with(`"single_use": "true"`),
@@ -599,6 +685,8 @@ func TestParseInviteDraft(t *testing.T) {
 		"dimension number":    with(`"dimensions": [1]`),
 		"dimensions string":   with(`"dimensions": "knowledge"`),
 		"role guest":          with(`"role": "guest"`),
+		"role bad slug":       with(`"role": "1bad"`),
+		"role 33 chars":       with(`"role": "` + "a" + strings.Repeat("b", 32) + `"`),
 		"empty role":          with(`"role": ""`),
 		"empty iss_sub":       with(`"iss_sub": ""`),
 		"empty target":        strings.Replace(good, `"id/a1exis.axiloom-lead"`, `""`, 1),
@@ -607,7 +695,8 @@ func TestParseInviteDraft(t *testing.T) {
 		"missing aud":         strings.Replace(good, `"aud": "axiloom.relux.works",`, "", 1),
 		"missing iat":         strings.Replace(good, `"iat": 1795220010,`, "", 1),
 		"string exp":          strings.Replace(good, "1795223610", `"1795223610"`, 1),
-		"level owner":         strings.Replace(good, `"write"`, `"owner"`, 1),
+		"level uppercase":     strings.Replace(good, `"write"`, `"Owner"`, 1),
+		"level starts dash":   strings.Replace(good, `"write"`, `"-write"`, 1),
 		"array top":           "[" + good + "]",
 	} {
 		if _, err := ParseInviteDraft([]byte(bad)); refusalCode(err) != CodeChallengeInvalid {
@@ -638,6 +727,25 @@ func TestInvitePresenceDescription(t *testing.T) {
 	admin.Level = "admin"
 	if got := InvitePresenceDescription(admin); !strings.HasSuffix(got, " [admin+admin] 1h") {
 		t.Fatalf("admin level and role: %q", got)
+	}
+	preset := p
+	preset.Level, preset.Role = "contributor", "project_maintainer"
+	if got := InvitePresenceDescription(preset); got != "seallink-invite id/a1exis.axiloom-lead -> axiloom.relux.works/proj_123 [contributor+project_maintainer] 1h" {
+		t.Fatalf("preset role: %q", got)
+	}
+	super := p
+	super.Level, super.Role = "admin", InviteRoleSuperadmin
+	if got := InvitePresenceDescription(super); !strings.HasSuffix(got, " [admin+superadmin] 1h") {
+		t.Fatalf("superadmin role: %q", got)
+	}
+	maxSlugs := p
+	maxSlugs.Level = "l" + strings.Repeat("a", 31)
+	maxSlugs.Role = "r" + strings.Repeat("b", 31)
+	maxSlugs.TargetName = "id/" + strings.Repeat("t", 120)
+	maxSlugs.Aud = strings.Repeat("h", 120)
+	maxSlugs.ProjectID = strings.Repeat("p", 100)
+	if got := InvitePresenceDescription(maxSlugs); utf8.RuneCountInString(got) > MaxPromptRunes || !strings.HasSuffix(got, " ["+maxSlugs.Level+"+"+maxSlugs.Role+"] 1h") {
+		t.Fatalf("max slug truncation: %d runes %q", utf8.RuneCountInString(got), got)
 	}
 	for seconds, want := range map[uint64]string{0: "0s", 45: "45s", 60: "1m", 90: "1m30s", 1800: "30m", 3600: "1h", 3601: "1h0m1s",
 		3723: "1h2m3s", 5400: "1h30m", 86399: "23h59m59s", 86400: "24h"} {

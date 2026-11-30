@@ -171,16 +171,19 @@ the pin (`seallink_identity_mismatch` otherwise). An unpinned auth key signs any
 Sign an invite draft and print the token:
 
 ```sh
-mac-keyvault seallink-auth sign-invite a1exis/seallink-auth --invite invite.json [--max-ttl SEC] [--out FILE]
+mac-keyvault seallink-auth sign-invite a1exis/seallink-auth --invite invite.json [--max-ttl SEC] [--allow-superadmin] [--out FILE]
 ```
 
 `--stdin` reads the draft from standard input instead; exactly one of
 `--invite FILE` and `--stdin` is required. `--max-ttl` (default and maximum
-`86400`, minimum `1`) bounds `exp - iat`. An invite whose `exp` the local clock
-has reached is refused before the key is opened. Without `--out` the token is
-printed followed by one newline. `--out FILE` must name a new path (checked
-before the prompt, then created exclusively with mode `0600`, no symlink
-followed); the file holds the token without a newline and the command prints
+`86400`, minimum `1`) bounds `exp - iat`. Invites carrying `level: "superadmin"`
+or `role: "superadmin"` are refused by default (`seallink_challenge_invalid`,
+before the key is opened) unless `--allow-superadmin` is passed explicitly. An
+invite whose `exp` the local clock has reached is refused before the key is
+opened. Without `--out` the token is printed followed by one newline. `--out FILE`
+must name a new path (checked before the prompt, then created exclusively with
+mode `0600`, no symlink followed); the file holds the token without a newline
+and the command prints
 `signed seallink-invite/1 <digest> with <label>: wrote <N> bytes to <FILE>`.
 `--json` returns `token`, `header_jcs`, `payload_jcs`, `digest`, `jti`,
 `auth_alg`, `auth_pubkey`, `signature` (128 hex), `label`, `fingerprint`,
@@ -191,7 +194,8 @@ Verify offline (no vault, lock or key store is opened):
 ```sh
 mac-keyvault seallink-auth verify-invite --token invite.token \
   [--expected-pubkey HEX66] [--expected-iss NAME] [--expected-aud S] \
-  [--expected-project P] [--expected-target NAME] [--now UNIX] [--max-ttl SEC]
+  [--expected-project P] [--expected-target NAME] [--now UNIX] [--max-ttl SEC] \
+  [--allow-superadmin]
 ```
 
 One trailing newline is accepted as file framing; a second newline or a CRLF
@@ -215,7 +219,8 @@ The Touch ID prompt reads
 mac-keyvault: seallink-invite <target_name|open> -> <aud>/<project_id> [<level>] <ttl> with <service>/<purpose> vN
 ```
 
-with `[<level>+admin]` when `role` is `admin`, for example
+with `[<level>+<role>]` whenever `role` differs from `user` (for example
+`[write+admin]`, `[write+project_maintainer]`, or `[admin+superadmin]`), e.g.
 `mac-keyvault: seallink-invite id/a1exis.axiloom-lead -> axiloom.relux.works/proj_123 [write] 1h with a1exis/seallink-auth v1`.
 `<ttl>` is `exp - iat` written from the largest to the smallest non-zero unit
 with every unit in between: `45s`, `1m30s`, `30m`, `1h`, `1h30m`, `1h0m1s`,
@@ -232,9 +237,10 @@ A draft is one JSON object (whitespace allowed) with the closed payload member
 set below. `type`, `jti`, `role` and `single_use` may be omitted: they become
 `seallink-invite/1`, 32 random bytes as 64 lowercase hex, `user` and `true`.
 Nothing else is filled in or repaired: an explicit `single_use: false`, an
-empty, unsorted or duplicated `dimensions` list and a `role` other than `user`
-or `admin` are refused (`seallink_challenge_invalid`), so the signed token is
-exactly what the draft says.
+empty, unsorted or duplicated `dimensions` list, a `level` or `role` outside
+`^[a-z][a-z0-9_-]{0,31}$`, `role: "guest"`, and `superadmin` (without
+`--allow-superadmin`) are refused (`seallink_challenge_invalid`), so the signed
+token is exactly what the draft says.
 
 ### Token format
 
@@ -258,8 +264,8 @@ Header: `{"alg":"p256","kid":"<auth_pubkey>","typ":"seallink-invite/1"}`;
 | `iss_sub` | optional, 1..512 characters |
 | `aud` | target `service_id`, 1..255 characters |
 | `project_id` | 1..128 characters |
-| `level` | `read`, `write` or `admin` |
-| `role` | `user` or `admin` |
+| `level` | declarative role preset slug matching `^[a-z][a-z0-9_-]{0,31}$` (e.g. `read`, `write`, `admin`, `viewer`, `contributor`, `project_maintainer`); `superadmin` refused unless `--allow-superadmin` |
+| `role` | declarative role preset slug matching `^[a-z][a-z0-9_-]{0,31}$` (e.g. `user`, `admin`, `project_maintainer`); `guest` always refused; `superadmin` refused unless `--allow-superadmin` |
 | `dimensions` | optional, 1..64 strings of 1..128 characters, strictly ascending (byte order) |
 | `target_name` | optional SealLink name; absent for an open invite |
 | `iat`, `exp` | integers 0..2^53-1, `iat < exp <= iat + max-ttl` |

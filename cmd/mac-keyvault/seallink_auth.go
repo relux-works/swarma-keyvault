@@ -18,8 +18,8 @@ const (
 	seallinkAuthPubUsage          = "mac-keyvault [--json] seallink-auth pub <service>/<purpose> [--version N]"
 	seallinkAuthSignUsage         = "mac-keyvault [--json] seallink-auth sign <service>/<purpose> (--challenge FILE | --stdin | --network N --genesis HEX --service-id S --nonce HEX --issued-at UNIX --expires-at UNIX [--audience AUD] [--channel-binding HEX]) [--name NAME] [--version N] [--out FILE]"
 	seallinkAuthVerifyUsage       = "mac-keyvault [--json] seallink-auth verify (--envelope FILE | --stdin) [--expected-pubkey HEX66] [--expected-service-id S] [--expected-name NAME] [--now UNIX]"
-	seallinkAuthSignInviteUsage   = "mac-keyvault [--json] seallink-auth sign-invite <service>/<purpose> (--invite FILE | --stdin) [--version N] [--max-ttl SEC] [--out FILE]"
-	seallinkAuthVerifyInviteUsage = "mac-keyvault [--json] seallink-auth verify-invite (--token FILE | --stdin) [--expected-pubkey HEX66] [--expected-iss NAME] [--expected-aud S] [--expected-project P] [--expected-target NAME] [--now UNIX] [--max-ttl SEC]"
+	seallinkAuthSignInviteUsage   = "mac-keyvault [--json] seallink-auth sign-invite <service>/<purpose> (--invite FILE | --stdin) [--version N] [--max-ttl SEC] [--allow-superadmin] [--out FILE]"
+	seallinkAuthVerifyInviteUsage = "mac-keyvault [--json] seallink-auth verify-invite (--token FILE | --stdin) [--expected-pubkey HEX66] [--expected-iss NAME] [--expected-aud S] [--expected-project P] [--expected-target NAME] [--now UNIX] [--max-ttl SEC] [--allow-superadmin]"
 	seallinkAuthUsage             = "mac-keyvault [--json] seallink-auth pub|sign|verify|sign-invite|verify-invite ...   (seallink-auth-challenge/1 and seallink-invite/1 with a dedicated auth key; see docs/seallink-auth.md)"
 )
 
@@ -339,6 +339,7 @@ func runSeallinkAuthSignInvite(args []string, out output) int {
 	invitePath := fs.String("invite", "", "invite draft JSON file")
 	stdin := fs.Bool("stdin", false, "read the invite draft JSON from stdin")
 	maxTTLFlag := fs.Int64("max-ttl", seallinkauth.MaxInviteTTL, "largest admitted exp - iat in seconds (1..86400)")
+	allowSuperadmin := fs.Bool("allow-superadmin", false, "opt in to signing superadmin level or role invites (refused by default)")
 	outPath := fs.String("out", "", "write the compact token to a new file PATH")
 	positional, err := parseFlags(fs, args)
 	if err != nil {
@@ -379,7 +380,7 @@ func runSeallinkAuthSignInvite(args []string, out output) int {
 	// nothing is left behind for a later sign, success or failure.
 	defer func() { signDescription = nil }()
 	signed, err := seallinkauth.SignInvite(manager, addr, draft, seallinkauth.InviteSignOptions{
-		HasNow: true, Now: now().Unix(), MaxTTL: maxTTL,
+		HasNow: true, Now: now().Unix(), MaxTTL: maxTTL, AllowSuperadmin: *allowSuperadmin,
 		OnDigest: func(digest []byte, _ seallinkauth.InvitePayload, description string) {
 			bound := append([]byte(nil), digest...)
 			signDescription = func(d []byte) string {
@@ -425,6 +426,7 @@ func runSeallinkAuthVerifyInvite(args []string, out output) int {
 	expectedTarget := fs.String("expected-target", "", "require this target_name")
 	nowFlag := fs.Int64("now", 0, "Unix seconds; require iat <= now < exp")
 	maxTTLFlag := fs.Int64("max-ttl", seallinkauth.MaxInviteTTL, "largest admitted exp - iat in seconds (1..86400)")
+	allowSuperadmin := fs.Bool("allow-superadmin", false, "opt in to verifying superadmin level or role invites (refused by default)")
 	positional, err := parseFlags(fs, args)
 	if err != nil {
 		return out.fail(err)
@@ -461,7 +463,7 @@ func runSeallinkAuthVerifyInvite(args []string, out output) int {
 	verified, err := seallinkauth.VerifyInvite(raw, seallinkauth.InviteVerifyOptions{
 		ExpectedPubkey: *expectedPubkey, ExpectedIss: *expectedIss, ExpectedAud: *expectedAud,
 		ExpectedProject: *expectedProject, ExpectedTarget: *expectedTarget,
-		HasNow: set["now"], Now: *nowFlag, MaxTTL: maxTTL,
+		HasNow: set["now"], Now: *nowFlag, MaxTTL: maxTTL, AllowSuperadmin: *allowSuperadmin,
 	})
 	if err != nil {
 		return out.failWith(map[string]any{"verified": false}, err)

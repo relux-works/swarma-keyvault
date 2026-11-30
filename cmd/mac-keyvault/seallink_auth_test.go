@@ -504,6 +504,17 @@ func TestSeallinkAuthCLISignInvite(t *testing.T) {
 		t.Fatalf("stdin payload: %+v", v.Payload)
 	}
 
+	// Declarative role preset slugs round-trip cleanly with [<level>+<role>].
+	presetDraft := strings.Replace(siDraft("id/a1exis.axiloom-lead", `"role": "project_maintainer"`), `"level": "write"`, `"level": "contributor"`, 1)
+	saStdin(t, presetDraft)
+	code, resp, raw = runJSON(t, "seallink-auth", "sign-invite", "test/seallink-auth", "--stdin")
+	if code != exitOK || resultMap(t, resp)["description"] != "seallink-invite id/a1exis.axiloom-lead -> axiloom.relux.works/proj_123 [contributor+project_maintainer] 1h" {
+		t.Fatalf("sign-invite preset: %s", raw)
+	}
+	if v := verifyToken(t, resultMap(t, resp)["token"].(string), "id/a1exis.axiloom-lead"); v.Payload.Level != "contributor" || v.Payload.Role != "project_maintainer" {
+		t.Fatalf("preset payload: %+v", v.Payload)
+	}
+
 	var stdout, stderr bytes.Buffer
 	if code := run([]string{"seallink-auth", "sign-invite", "test/seallink-auth", "--invite", targeted}, &stdout, &stderr); code != exitOK || stderr.Len() != 0 ||
 		strings.Count(stdout.String(), "\n") != 1 || !strings.HasSuffix(stdout.String(), "\n") {
@@ -541,7 +552,7 @@ func TestSeallinkAuthCLISignInvite(t *testing.T) {
 			t.Fatalf("--out %s: %s", existing, raw)
 		}
 	}
-	if len(store.signs) != signsBefore || len(store.signs) != 5 {
+	if len(store.signs) != signsBefore || len(store.signs) != 6 {
 		t.Fatalf("refused --out signed anyway: %d", len(store.signs))
 	}
 	if data, _ := os.ReadFile(targeted); string(data) != siDraft("id/a1exis.axiloom-lead") {
@@ -577,20 +588,24 @@ func TestSeallinkAuthCLISignInviteEarlyRefusals(t *testing.T) {
 		code  int
 		error string
 	}{
-		"no source":            {[]string{"test/seallink-auth"}, exitUsage, "usage"},
-		"two sources":          {[]string{"test/seallink-auth", "--invite", good, "--stdin"}, exitUsage, "usage"},
-		"missing file":         {[]string{"test/seallink-auth", "--invite", filepath.Join(dir, "none.json")}, exitUsage, "usage"},
-		"no address":           {[]string{"--invite", good}, exitUsage, "usage"},
-		"max-ttl 0":            {[]string{"test/seallink-auth", "--invite", good, "--max-ttl", "0"}, exitUsage, "usage"},
-		"max-ttl 86401":        {[]string{"test/seallink-auth", "--invite", good, "--max-ttl", "86401"}, exitUsage, "usage"},
-		"max-ttl negative":     {[]string{"test/seallink-auth", "--invite", good, "--max-ttl", "-5"}, exitUsage, "usage"},
-		"single_use false":     {[]string{"test/seallink-auth", "--invite", draft("su.json", `"single_use": false`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
-		"unsorted dims":        {[]string{"test/seallink-auth", "--invite", draft("dims.json", `"dimensions": ["taskboard", "knowledge"]`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
-		"empty dims":           {[]string{"test/seallink-auth", "--invite", draft("empty.json", `"dimensions": []`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
-		"role guest":           {[]string{"test/seallink-auth", "--invite", draft("role.json", `"role": "guest"`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
-		"unknown member":       {[]string{"test/seallink-auth", "--invite", draft("extra.json", `"scope": "all"`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
-		"window over max":      {[]string{"test/seallink-auth", "--invite", good, "--max-ttl", "3599"}, exitRefused, seallinkauth.CodeChallengeExpired},
-		"challenge not invite": {[]string{"test/seallink-auth", "--invite", writeTemp(t, "challenge.json", []byte(saDraft("id/a1exis")))}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"no source":                {[]string{"test/seallink-auth"}, exitUsage, "usage"},
+		"two sources":              {[]string{"test/seallink-auth", "--invite", good, "--stdin"}, exitUsage, "usage"},
+		"missing file":             {[]string{"test/seallink-auth", "--invite", filepath.Join(dir, "none.json")}, exitUsage, "usage"},
+		"no address":               {[]string{"--invite", good}, exitUsage, "usage"},
+		"max-ttl 0":                {[]string{"test/seallink-auth", "--invite", good, "--max-ttl", "0"}, exitUsage, "usage"},
+		"max-ttl 86401":            {[]string{"test/seallink-auth", "--invite", good, "--max-ttl", "86401"}, exitUsage, "usage"},
+		"max-ttl negative":         {[]string{"test/seallink-auth", "--invite", good, "--max-ttl", "-5"}, exitUsage, "usage"},
+		"single_use false":         {[]string{"test/seallink-auth", "--invite", draft("su.json", `"single_use": false`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"unsorted dims":            {[]string{"test/seallink-auth", "--invite", draft("dims.json", `"dimensions": ["taskboard", "knowledge"]`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"empty dims":               {[]string{"test/seallink-auth", "--invite", draft("empty.json", `"dimensions": []`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"role guest":               {[]string{"test/seallink-auth", "--invite", draft("role.json", `"role": "guest"`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"role guest allow-super":   {[]string{"test/seallink-auth", "--invite", draft("role-gs.json", `"role": "guest"`), "--allow-superadmin"}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"role superadmin default":  {[]string{"test/seallink-auth", "--invite", draft("role-sa.json", `"role": "superadmin"`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"level superadmin default": {[]string{"test/seallink-auth", "--invite", writeTemp(t, "lvl-sa.json", []byte(strings.Replace(siDraft("id/a1exis.axiloom-lead"), `"write"`, `"superadmin"`, 1)))}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"level bad slug":           {[]string{"test/seallink-auth", "--invite", writeTemp(t, "lvl-bad.json", []byte(strings.Replace(siDraft("id/a1exis.axiloom-lead"), `"write"`, `"Owner"`, 1)))}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"unknown member":           {[]string{"test/seallink-auth", "--invite", draft("extra.json", `"scope": "all"`)}, exitRefused, seallinkauth.CodeChallengeInvalid},
+		"window over max":          {[]string{"test/seallink-auth", "--invite", good, "--max-ttl", "3599"}, exitRefused, seallinkauth.CodeChallengeExpired},
+		"challenge not invite":     {[]string{"test/seallink-auth", "--invite", writeTemp(t, "challenge.json", []byte(saDraft("id/a1exis")))}, exitRefused, seallinkauth.CodeChallengeInvalid},
 	} {
 		code, resp, raw := runJSON(t, append([]string{"seallink-auth", "sign-invite"}, tc.args...)...)
 		if code != tc.code || resp.Error == nil || resp.Error.Code != tc.error {
@@ -670,12 +685,30 @@ func TestSeallinkAuthCLIInvitePromptBinding(t *testing.T) {
 		t.Fatalf("enclave token: %v", err)
 	}
 
+	// Superadmin opt-in surfaces +superadmin in the Touch ID prompt and
+	// verifies only when AllowSuperadmin is set.
+	superInvite := writeTemp(t, "super.json", []byte(strings.Replace(siDraft("id/a1exis.axiloom-lead", `"role": "superadmin"`), `"write"`, `"admin"`, 1)))
+	code, resp, raw = runJSON(t, "seallink-auth", "sign-invite", "test/seallink-auth", "--invite", superInvite, "--allow-superadmin")
+	if code != exitOK {
+		t.Fatalf("enclave sign-invite --allow-superadmin: %s", raw)
+	}
+	wantSuper := "mac-keyvault: seallink-invite id/a1exis.axiloom-lead -> axiloom.relux.works/proj_123 [admin+superadmin] 1h with test/seallink-auth v1"
+	if len(helper.reasons) != 2 || helper.reasons[1] != wantSuper {
+		t.Fatalf("superadmin prompt %q, want %q", helper.reasons, wantSuper)
+	}
+	if _, err := seallinkauth.VerifyInvite([]byte(resultMap(t, resp)["token"].(string)), seallinkauth.InviteVerifyOptions{}); err == nil {
+		t.Fatal("superadmin token verified without AllowSuperadmin")
+	}
+	if _, err := seallinkauth.VerifyInvite([]byte(resultMap(t, resp)["token"].(string)), seallinkauth.InviteVerifyOptions{ExpectedIss: "id/a1exis", AllowSuperadmin: true}); err != nil {
+		t.Fatalf("superadmin token verify: %v", err)
+	}
+
 	// A foreign enclave key refuses before any prompt.
 	if code, _, raw := runJSON(t, initArgs("grant", "--enclave", "--user-presence", "--meta", "seallink_role=grant")...); code != exitOK {
 		t.Fatalf("init grant: %s", raw)
 	}
 	if code, resp, raw := runJSON(t, "seallink-auth", "sign-invite", "test/grant", "--invite", invite); code != exitRefused || resp.Error.Code != seallinkauth.CodeRoleRefused ||
-		len(helper.reasons) != 1 || signDescription != nil {
+		len(helper.reasons) != 2 || signDescription != nil {
 		t.Fatalf("foreign enclave key: %s reasons=%d", raw, len(helper.reasons))
 	}
 
@@ -754,6 +787,9 @@ func TestSeallinkAuthCLIVerifyInviteOffline(t *testing.T) {
 	flipped := writeTemp(t, "flipped.token", []byte(v.negative(t, "flipped-bit")))
 	highS := writeTemp(t, "highs.token", []byte(v.negative(t, "high-s-twin")))
 	singleUse := writeTemp(t, "su.token", []byte(v.negative(t, "single-use-false")))
+	roleSuper := writeTemp(t, "role-super.token", []byte(v.negative(t, "role-superadmin")))
+	levelSuper := writeTemp(t, "level-super.token", []byte(v.negative(t, "level-superadmin")))
+	roleGuest := writeTemp(t, "role-guest.token", []byte(v.negative(t, "role-guest")))
 	pub := v.AuthPubkey
 	for name, args := range map[string][]string{
 		"file":   {"--token", file},
@@ -792,22 +828,34 @@ func TestSeallinkAuthCLIVerifyInviteOffline(t *testing.T) {
 		args []string
 		code string
 	}{
-		"expired":       {[]string{"--token", file, "--now", "1795223610"}, seallinkauth.CodeChallengeExpired},
-		"before iat":    {[]string{"--token", file, "--now", "1795220009"}, seallinkauth.CodeChallengeExpired},
-		"max-ttl 3599":  {[]string{"--token", file, "--max-ttl", "3599"}, seallinkauth.CodeChallengeExpired},
-		"flipped":       {[]string{"--token", flipped}, seallinkauth.CodeSignatureInvalid},
-		"high-s":        {[]string{"--token", highS}, seallinkauth.CodeSignatureInvalid},
-		"single_use":    {[]string{"--token", singleUse}, seallinkauth.CodeChallengeInvalid},
-		"other iss":     {[]string{"--token", file, "--expected-iss", "id/mallory"}, seallinkauth.CodeIdentityMismatch},
-		"other target":  {[]string{"--token", file, "--expected-target", "id/mallory"}, seallinkauth.CodeIdentityMismatch},
-		"other aud":     {[]string{"--token", file, "--expected-aud", "evil.example.org"}, seallinkauth.CodeChallengeInvalid},
-		"other project": {[]string{"--token", file, "--expected-project", "proj_999"}, seallinkauth.CodeChallengeInvalid},
-		"other pubkey":  {[]string{"--token", file, "--expected-pubkey", other}, seallinkauth.CodePubkeyMismatch},
-		"two LF":        {[]string{"--token", doubled}, seallinkauth.CodeChallengeInvalid},
-		"CRLF":          {[]string{"--token", crlf}, seallinkauth.CodeChallengeInvalid},
+		"expired":             {[]string{"--token", file, "--now", "1795223610"}, seallinkauth.CodeChallengeExpired},
+		"before iat":          {[]string{"--token", file, "--now", "1795220009"}, seallinkauth.CodeChallengeExpired},
+		"max-ttl 3599":        {[]string{"--token", file, "--max-ttl", "3599"}, seallinkauth.CodeChallengeExpired},
+		"flipped":             {[]string{"--token", flipped}, seallinkauth.CodeSignatureInvalid},
+		"high-s":              {[]string{"--token", highS}, seallinkauth.CodeSignatureInvalid},
+		"single_use":          {[]string{"--token", singleUse}, seallinkauth.CodeChallengeInvalid},
+		"role super default":  {[]string{"--token", roleSuper}, seallinkauth.CodeChallengeInvalid},
+		"level super default": {[]string{"--token", levelSuper}, seallinkauth.CodeChallengeInvalid},
+		"role guest opt-in":   {[]string{"--token", roleGuest, "--allow-superadmin"}, seallinkauth.CodeChallengeInvalid},
+		"other iss":           {[]string{"--token", file, "--expected-iss", "id/mallory"}, seallinkauth.CodeIdentityMismatch},
+		"other target":        {[]string{"--token", file, "--expected-target", "id/mallory"}, seallinkauth.CodeIdentityMismatch},
+		"other aud":           {[]string{"--token", file, "--expected-aud", "evil.example.org"}, seallinkauth.CodeChallengeInvalid},
+		"other project":       {[]string{"--token", file, "--expected-project", "proj_999"}, seallinkauth.CodeChallengeInvalid},
+		"other pubkey":        {[]string{"--token", file, "--expected-pubkey", other}, seallinkauth.CodePubkeyMismatch},
+		"two LF":              {[]string{"--token", doubled}, seallinkauth.CodeChallengeInvalid},
+		"CRLF":                {[]string{"--token", crlf}, seallinkauth.CodeChallengeInvalid},
 	} {
 		code, resp, raw := runJSON(t, append([]string{"seallink-auth", "verify-invite"}, tc.args...)...)
 		if code != exitRefused || resp.Error == nil || resp.Error.Code != tc.code || resultMap(t, resp)["verified"] != false {
+			t.Errorf("%s: %s", name, raw)
+		}
+	}
+	for name, args := range map[string][]string{
+		"role super opt-in":  {"--token", roleSuper, "--allow-superadmin"},
+		"level super opt-in": {"--token", levelSuper, "--allow-superadmin"},
+	} {
+		code, resp, raw := runJSON(t, append([]string{"seallink-auth", "verify-invite"}, args...)...)
+		if code != exitOK || resultMap(t, resp)["verified"] != true {
 			t.Errorf("%s: %s", name, raw)
 		}
 	}

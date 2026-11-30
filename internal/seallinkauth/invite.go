@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"math/big"
+	"regexp"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -25,9 +26,12 @@ const (
 	MaxInviteTTL = 86400
 	// MaxInviteTokenBytes bounds a compact invite token.
 	MaxInviteTokenBytes = 8192
-	// InviteRoleUser and InviteRoleAdmin are the admitted payload.role values.
-	InviteRoleUser  = "user"
-	InviteRoleAdmin = "admin"
+	// InviteRoleUser, InviteRoleAdmin, InviteRoleGuest and
+	// InviteRoleSuperadmin name the distinguished role preset slugs.
+	InviteRoleUser       = "user"
+	InviteRoleAdmin      = "admin"
+	InviteRoleGuest      = "guest"
+	InviteRoleSuperadmin = "superadmin"
 
 	maxIssSubRunes     = 512
 	maxAudRunes        = 255
@@ -36,12 +40,17 @@ const (
 	maxDimensionRunes  = 128
 	rawSignatureB64Len = 86 // base64url nopad of 64 bytes
 
-	hintInviteInvalid  = "the invite must be a closed seallink-invite/1 header and payload in restricted JCS; see docs/seallink-auth.md"
-	hintInviteExpired  = "issue a fresh invite: iat < exp <= iat + max-ttl (at most 86400) and iat <= now < exp"
-	hintInviteIdentity = "payload.iss must equal the key's meta seallink_name"
+	hintInviteInvalid    = "the invite must be a closed seallink-invite/1 header and payload in restricted JCS; see docs/seallink-auth.md"
+	hintInviteSuperadmin = "superadmin invites are refused by default; pass --allow-superadmin explicitly to opt in"
+	hintInviteExpired    = "issue a fresh invite: iat < exp <= iat + max-ttl (at most 86400) and iat <= now < exp"
+	hintInviteIdentity   = "payload.iss must equal the key's meta seallink_name"
 )
 
-var inviteLevels = map[string]bool{"read": true, "write": true, "admin": true}
+var rolePresetPattern = regexp.MustCompile(`^[a-z][a-z0-9_-]{0,31}$`)
+
+// ValidInviteRolePreset reports whether s is a declarative invite role or
+// level preset slug (^[a-z][a-z0-9_-]{0,31}$).
+func ValidInviteRolePreset(s string) bool { return rolePresetPattern.MatchString(s) }
 
 // InviteHeader is the closed compact-token header.
 type InviteHeader struct {
@@ -211,8 +220,10 @@ func singleLine(s string, maxRunes int) bool {
 
 // validateInvite judges every member except the time window. With
 // requireAll false (a draft), Type, JTI and Role may be "" and SingleUse is
-// not judged.
-func validateInvite(p InvitePayload, requireAll bool) error {
+// not judged. Both level and role accept declarative preset slugs matching
+// ^[a-z][a-z0-9_-]{0,31}$; role "guest" is always refused and "superadmin"
+// (in either level or role) is refused unless allowSuperadmin is true.
+func validateInvite(p InvitePayload, requireAll, allowSuperadmin bool) error {
 	if p.Type != InviteType && (requireAll || p.Type != "") {
 		return inviteInvalid("payload.type must be %q", InviteType)
 	}
@@ -234,11 +245,22 @@ func validateInvite(p InvitePayload, requireAll bool) error {
 	if !singleLine(p.ProjectID, maxProjectIDRunes) {
 		return inviteInvalid("payload.project_id must be 1..%d characters without control characters", maxProjectIDRunes)
 	}
-	if !inviteLevels[p.Level] {
-		return inviteInvalid("payload.level must be read, write or admin")
+	if !ValidInviteRolePreset(p.Level) {
+		return inviteInvalid("payload.level %q must match role preset slug ^[a-z][a-z0-9_-]{0,31}$", p.Level)
 	}
-	if p.Role != InviteRoleUser && p.Role != InviteRoleAdmin && (requireAll || p.Role != "") {
-		return inviteInvalid("payload.role must be user or admin")
+	if p.Level == InviteRoleSuperadmin && !allowSuperadmin {
+		return refuse(CodeChallengeInvalid, hintInviteSuperadmin, "payload.level %q is refused without explicit superadmin opt-in", p.Level)
+	}
+	if requireAll || p.Role != "" {
+		if !ValidInviteRolePreset(p.Role) {
+			return inviteInvalid("payload.role %q must match role preset slug ^[a-z][a-z0-9_-]{0,31}$", p.Role)
+		}
+		if p.Role == InviteRoleGuest {
+			return inviteInvalid("payload.role %q is not allowed in invites", InviteRoleGuest)
+		}
+		if p.Role == InviteRoleSuperadmin && !allowSuperadmin {
+			return refuse(CodeChallengeInvalid, hintInviteSuperadmin, "payload.role %q is refused without explicit superadmin opt-in", p.Role)
+		}
 	}
 	if p.Dimensions != nil {
 		if len(p.Dimensions) == 0 || len(p.Dimensions) > maxDimensions {
@@ -287,8 +309,9 @@ func validateInviteWindow(p InvitePayload, maxTTL uint64) error {
 
 // ParseInviteDraft reads an invite draft (pretty-printed JSON is accepted)
 // and judges its members exactly as given: an empty, unsorted or duplicated
-// dimensions list, a role other than user/admin and single_use false are
-// refused, never repaired. The time window is judged by SignInvite.
+// dimensions list, invalid preset slugs, role "guest" and single_use false
+// are refused, never repaired. The time window and superadmin opt-in gate
+// are judged by SignInvite.
 func ParseInviteDraft(raw []byte) (InviteDraft, error) {
 	obj, err := ParseDraftObject(raw)
 	if err != nil {
@@ -299,14 +322,14 @@ func ParseInviteDraft(raw []byte) (InviteDraft, error) {
 		return InviteDraft{}, err
 	}
 	draft := InviteDraft{InvitePayload: p, SingleUseSet: singleUseSet}
-	if err := validateDraft(draft); err != nil {
+	if err := validateDraft(draft, true); err != nil {
 		return InviteDraft{}, err
 	}
 	return draft, nil
 }
 
-func validateDraft(draft InviteDraft) error {
-	if err := validateInvite(draft.InvitePayload, false); err != nil {
+func validateDraft(draft InviteDraft, allowSuperadmin bool) error {
+	if err := validateInvite(draft.InvitePayload, false, allowSuperadmin); err != nil {
 		return err
 	}
 	if draft.SingleUseSet && !draft.SingleUse {
@@ -389,11 +412,12 @@ func fitRunes(fields [][]rune, budget int) [][]rune {
 
 // InvitePresenceDescription words the presence prompt:
 // "seallink-invite <target|open> -> <aud>/<project_id> [<level>] <ttl>",
-// with "[<level>+admin]" for role admin. Control, format and bidi runes are
-// stripped; a target, aud or project_id that strips to nothing reads
-// "<redacted>". The result is at most MaxPromptRunes runes: target, aud and
-// project_id are shortened with "..." while the frame, level, role and TTL
-// always survive.
+// with "[<level>+<role>]" whenever role is present and differs from "user"
+// (e.g. "+admin", "+project_maintainer", "+superadmin"). Control, format
+// and bidi runes are stripped; a target, aud or project_id that strips to
+// nothing reads "<redacted>". The result is at most MaxPromptRunes runes:
+// target, aud and project_id are shortened with "..." while the frame,
+// level, role and TTL always survive.
 func InvitePresenceDescription(p InvitePayload) string {
 	targetLabel := []rune("open")
 	if p.TargetName != "" {
@@ -414,8 +438,9 @@ func InvitePresenceDescription(p InvitePayload) string {
 	if levelLabel == "" {
 		levelLabel = "<redacted>"
 	}
-	if p.Role == InviteRoleAdmin {
-		levelLabel += "+admin"
+	roleLabel := string(sanitizePrompt(p.Role))
+	if roleLabel != "" && roleLabel != InviteRoleUser {
+		levelLabel += "+" + roleLabel
 	}
 	var ttl uint64
 	if p.Exp > p.Iat {
@@ -435,6 +460,9 @@ type InviteSignOptions struct {
 	Now    int64
 	// MaxTTL bounds exp - iat; 0 is MaxInviteTTL, the ceiling.
 	MaxTTL int64
+	// AllowSuperadmin opts in to signing invites whose level or role is
+	// "superadmin". Refused by default.
+	AllowSuperadmin bool
 	// Rand draws an omitted jti; nil is crypto/rand.
 	Rand io.Reader
 	// OnDigest, when set, runs once with the exact signing digest, the
@@ -469,7 +497,7 @@ func SignInvite(manager *keyvault.Manager, addr keyvault.Address, draft InviteDr
 	if err != nil {
 		return InviteSignOutcome{}, err
 	}
-	if err := validateDraft(draft); err != nil {
+	if err := validateDraft(draft, opts.AllowSuperadmin); err != nil {
 		return InviteSignOutcome{}, err
 	}
 	if err := validateInviteWindow(draft.InvitePayload, maxTTL); err != nil {
@@ -497,7 +525,7 @@ func SignInvite(manager *keyvault.Manager, addr keyvault.Address, draft InviteDr
 		}
 		payload.JTI = hex.EncodeToString(jti)
 	}
-	if err := validateInvite(payload, true); err != nil {
+	if err := validateInvite(payload, true, opts.AllowSuperadmin); err != nil {
 		return InviteSignOutcome{}, err
 	}
 	gate, err := describeAuthKey(manager, addr, "payload.iss", payload.Iss, hintInviteIdentity)
@@ -532,7 +560,7 @@ func SignInvite(manager *keyvault.Manager, addr keyvault.Address, draft InviteDr
 	}
 	token := headerB64 + "." + payloadB64 + "." + b64(raw)
 	if _, err := VerifyInvite([]byte(token), InviteVerifyOptions{ExpectedPubkey: gate.derived, ExpectedIss: payload.Iss, ExpectedAud: payload.Aud,
-		ExpectedProject: payload.ProjectID, ExpectedTarget: payload.TargetName, MaxTTL: int64(maxTTL)}); err != nil {
+		ExpectedProject: payload.ProjectID, ExpectedTarget: payload.TargetName, MaxTTL: int64(maxTTL), AllowSuperadmin: opts.AllowSuperadmin}); err != nil {
 		return InviteSignOutcome{}, &keyvault.Refusal{Code: keyvault.CodeSecurity, Failure: true, Message: fmt.Sprintf("the signed invite does not verify: %v", err), Hint: hintSelfVerifyFailure}
 	}
 	return InviteSignOutcome{Key: signed.Key, Header: header, Payload: payload, HeaderJCS: headerJCS, PayloadJCS: payloadJCS, Digest: digest,
@@ -552,6 +580,9 @@ type InviteVerifyOptions struct {
 	Now            int64
 	// MaxTTL bounds exp - iat; 0 is MaxInviteTTL, the ceiling.
 	MaxTTL int64
+	// AllowSuperadmin opts in to verifying invites whose level or role is
+	// "superadmin". Refused by default.
+	AllowSuperadmin bool
 }
 
 // InviteVerifyResult describes a verified invite token.
@@ -646,7 +677,7 @@ func VerifyInvite(token []byte, opts InviteVerifyOptions) (InviteVerifyResult, e
 	if err != nil {
 		return InviteVerifyResult{}, err
 	}
-	if err := validateInvite(payload, true); err != nil {
+	if err := validateInvite(payload, true, opts.AllowSuperadmin); err != nil {
 		return InviteVerifyResult{}, err
 	}
 	if len(sig) != 64 {
