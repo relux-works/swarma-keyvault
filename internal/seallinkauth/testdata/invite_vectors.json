@@ -1,0 +1,187 @@
+{
+  "source": "vaultward seallink-invite/1 p256 golden vector, signed once with an ephemeral P-256 key that was discarded",
+  "case": "vw-seallink-invite-p256-targeted-write",
+  "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.OFVkQgi1iROvSests1mFOeDGH61i2kiuxc5dJIp1Y-NburLkWLbZiMsBHDDsLKe9GOmwWHRu-ZRCLLJOIoGK5Q",
+  "header_jcs": "{\"alg\":\"p256\",\"kid\":\"02c511b7be7ff05dbf8184bbbef846e283584ce685fcf4212f05e08ffdc4a1adb2\",\"typ\":\"seallink-invite/1\"}",
+  "payload_jcs": "{\"aud\":\"axiloom.relux.works\",\"dimensions\":[\"knowledge\",\"taskboard\"],\"exp\":1795223610,\"iat\":1795220010,\"iss\":\"id/a1exis\",\"jti\":\"5f1c0a6e2b9d4c7a8e3f1b2d6c9a0e4f7b1d3c5a9e2f6b8d0c4a7e1f3b5d9c2a\",\"level\":\"write\",\"network\":\"main\",\"project_id\":\"proj_123\",\"role\":\"user\",\"single_use\":true,\"target_name\":\"id/a1exis.axiloom-lead\",\"type\":\"seallink-invite/1\"}",
+  "digest": "5c3e32dd471efc6c15819a4b03cdafc507a51d7b18573a6e9a1915a6d3404de6",
+  "auth_pubkey": "02c511b7be7ff05dbf8184bbbef846e283584ce685fcf4212f05e08ffdc4a1adb2",
+  "signature": "3855644208b58913af49eb2db3598539e0c61fad62da48aec5ce5d248a7563e35bbab2e458b6d988cb011c30ec2ca7bd18e9b058746ef994422cb24e22818ae5",
+  "description": "seallink-invite id/a1exis.axiloom-lead -> axiloom.relux.works/proj_123 [write] 1h",
+  "negative": [
+    {
+      "case": "single-use-false",
+      "why": "payload.single_use is false",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOmZhbHNlLCJ0YXJnZXRfbmFtZSI6ImlkL2ExZXhpcy5heGlsb29tLWxlYWQiLCJ0eXBlIjoic2VhbGxpbmstaW52aXRlLzEifQ.Rwp5zPXwkytEHwFzBwXxFMXynJSzuySNikrWrgWSz7pg2s5nXSn6MaI-Wv8AvIB0GTuY7y0vBYKCWb1fp76hdg"
+    },
+    {
+      "case": "single-use-missing",
+      "why": "payload.single_use is absent on the wire",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.vO7YJYR7hZzC7NbjHvqD_-efix0YizCAxWstvkRwpRIu8DC-0Pm-TTCwnyGbFthg0rY9jg6Ry1QKHS_-eT56kQ"
+    },
+    {
+      "case": "level-owner",
+      "why": "payload.level is not read, write or admin",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6Im93bmVyIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.3dZVUIAstprR8FS0kga_PHBlmyvq5zBS7yWP8W99rp5trCRotCNER-AQ8AcEF8czPiuxq32bFssZFxCgBkh_bQ"
+    },
+    {
+      "case": "role-guest",
+      "why": "payload.role is not user or admin",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoiZ3Vlc3QiLCJzaW5nbGVfdXNlIjp0cnVlLCJ0YXJnZXRfbmFtZSI6ImlkL2ExZXhpcy5heGlsb29tLWxlYWQiLCJ0eXBlIjoic2VhbGxpbmstaW52aXRlLzEifQ.Y_aM4R9g4SepKtLw50o3RLMLNKtFYOyzuqJLIcSe1SoYMIoZfWr8rNmVFuXamHpOY2VWENtLNUTugpffUtDJKg"
+    },
+    {
+      "case": "role-missing",
+      "why": "payload.role is absent on the wire",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJzaW5nbGVfdXNlIjp0cnVlLCJ0YXJnZXRfbmFtZSI6ImlkL2ExZXhpcy5heGlsb29tLWxlYWQiLCJ0eXBlIjoic2VhbGxpbmstaW52aXRlLzEifQ.mQ_rfMxUIp9XtmV3a9mGb9dX1YK4t8LwtQo6OX3-yTJJlN9uf11s4YBmeWztGYFTfAWHJlI8XPd2u1S_vIlYDA"
+    },
+    {
+      "case": "dimensions-empty",
+      "why": "payload.dimensions is an empty list",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6W10sImV4cCI6MTc5NTIyMzYxMCwiaWF0IjoxNzk1MjIwMDEwLCJpc3MiOiJpZC9hMWV4aXMiLCJqdGkiOiI1ZjFjMGE2ZTJiOWQ0YzdhOGUzZjFiMmQ2YzlhMGU0ZjdiMWQzYzVhOWUyZjZiOGQwYzRhN2UxZjNiNWQ5YzJhIiwibGV2ZWwiOiJ3cml0ZSIsIm5ldHdvcmsiOiJtYWluIiwicHJvamVjdF9pZCI6InByb2pfMTIzIiwicm9sZSI6InVzZXIiLCJzaW5nbGVfdXNlIjp0cnVlLCJ0YXJnZXRfbmFtZSI6ImlkL2ExZXhpcy5heGlsb29tLWxlYWQiLCJ0eXBlIjoic2VhbGxpbmstaW52aXRlLzEifQ.if04OcAWAOpqfcXmIAHN1vqNfZPhZmce_yRMIZoeCfpjtx5m8X1ytDSFTXiVscoqkEYJUgFe30JVDrLavWmYYQ"
+    },
+    {
+      "case": "dimensions-unsorted",
+      "why": "payload.dimensions is not sorted ascending",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJ0YXNrYm9hcmQiLCJrbm93bGVkZ2UiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.63nMvfVyGcy9aAqqfsU03ywCTke-C1bkn0O7vvZiLRETZKCQGuuHR2RiMmREKRWiDvkL9ZeiW8xNPIQSzg3jnw"
+    },
+    {
+      "case": "dimensions-duplicate",
+      "why": "payload.dimensions repeats an entry",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJrbm93bGVkZ2UiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.pet9tLmw6TbsmazWOauDJSfs2xKwVW5aAeaKQwyvKSl-0MzszvmU8oZJkr35lkB6WrUdKPQBxF5lYtauvCD3CQ"
+    },
+    {
+      "case": "payload-extra-member",
+      "why": "payload carries a member outside the closed set",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNjb3BlIjoiYWxsIiwic2luZ2xlX3VzZSI6dHJ1ZSwidGFyZ2V0X25hbWUiOiJpZC9hMWV4aXMuYXhpbG9vbS1sZWFkIiwidHlwZSI6InNlYWxsaW5rLWludml0ZS8xIn0.zJYEMu9iKZBzMxpN3BRXGutV40CB26hVPMwaNIDkMLwxnlg3e4w2hBWuqHENYWc19WTxTbOqWsZXMKsOFbZytQ"
+    },
+    {
+      "case": "payload-null",
+      "why": "payload member is null",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOm51bGx9.Lp-vIoTSgPL6AiIMIZid98XDgPDYQNeBODXGWbUZ-cNhBpbUCPBPtfyQckzXgiOm4cPfMswZlcvK6J5-H2iYcg"
+    },
+    {
+      "case": "payload-duplicate-key",
+      "why": "payload repeats a member name",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibGV2ZWwiOiJ3cml0ZSIsIm5ldHdvcmsiOiJtYWluIiwicHJvamVjdF9pZCI6InByb2pfMTIzIiwicm9sZSI6InVzZXIiLCJzaW5nbGVfdXNlIjp0cnVlLCJ0YXJnZXRfbmFtZSI6ImlkL2ExZXhpcy5heGlsb29tLWxlYWQiLCJ0eXBlIjoic2VhbGxpbmstaW52aXRlLzEifQ.0anoN--y1QxXlKq9kcjzcUkIN8vSEtJgBxHgiSU2q7RPDgF-bgFJx_RHd6BNOMDZVF5lzouTIfMK_lT2uBvwjg"
+    },
+    {
+      "case": "payload-non-canonical",
+      "why": "payload JCS carries whitespace",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6ICJ3cml0ZSIsIm5ldHdvcmsiOiJtYWluIiwicHJvamVjdF9pZCI6InByb2pfMTIzIiwicm9sZSI6InVzZXIiLCJzaW5nbGVfdXNlIjp0cnVlLCJ0YXJnZXRfbmFtZSI6ImlkL2ExZXhpcy5heGlsb29tLWxlYWQiLCJ0eXBlIjoic2VhbGxpbmstaW52aXRlLzEifQ.KyPf12tiZCi7u3PTBm8HdujaRMejg1t-SRy7cNUYP2YxMyia5qZ0UseeciGQ-U4nzt-trpV006E37iMFDnsb6Q"
+    },
+    {
+      "case": "header-non-canonical",
+      "why": "header members are not in JCS order",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJ0eXAiOiJzZWFsbGluay1pbnZpdGUvMSIsImFsZyI6InAyNTYiLCJraWQiOiIwMmM1MTFiN2JlN2ZmMDVkYmY4MTg0YmJiZWY4NDZlMjgzNTg0Y2U2ODVmY2Y0MjEyZjA1ZTA4ZmZkYzRhMWFkYjIifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.NKYo4MPo4UcDDbezImN3Vi7N5rN-55l2I9fvP_39J5d6PkYHRwA_Eh-wcxDFoFoXkigkEYJQTJgXfj6B8BTjBA"
+    },
+    {
+      "case": "header-extra-member",
+      "why": "header carries a member outside alg, kid, typ",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2IiwiY3R5IjoieCIsImtpZCI6IjAyYzUxMWI3YmU3ZmYwNWRiZjgxODRiYmJlZjg0NmUyODM1ODRjZTY4NWZjZjQyMTJmMDVlMDhmZmRjNGExYWRiMiIsInR5cCI6InNlYWxsaW5rLWludml0ZS8xIn0.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.Q0rjNsz1IERB2yFfT0itm3s5VEiKq1Ox1R46wY-3u9FGaTQYUV4MFckCEZVZvzeVH1bSFtnK8R-H6XgcV2_lsQ"
+    },
+    {
+      "case": "header-alg-es256",
+      "why": "header.alg is not p256",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6IjAyYzUxMWI3YmU3ZmYwNWRiZjgxODRiYmJlZjg0NmUyODM1ODRjZTY4NWZjZjQyMTJmMDVlMDhmZmRjNGExYWRiMiIsInR5cCI6InNlYWxsaW5rLWludml0ZS8xIn0.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.YoyQbXoROOsNaTc4WbvfISj00cmxfJKv9v59137XgDRaIxLH1NeKVmb7epIRz6mKsfgDxexCjTzbA0y6T2antA"
+    },
+    {
+      "case": "header-alg-ed25519",
+      "why": "header.alg is an upstream alg this verifier does not admit",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJlZDI1NTE5Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.fXkG1S7HBO7RU-8k9pGOI5t8Y5-LKMRJgrbVA05KPeUbmXZJY37RUJlbHx_dfDf8eVCNxvJ18nwcR5XF280HlQ"
+    },
+    {
+      "case": "header-typ-jwt",
+      "why": "header.typ is not seallink-invite/1",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoiSldUIn0.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.6rjeyVhNvTaTqUqyh92jS_OS-OKTUYD42nGabEDGrKQCnzUUAeTa_xUZ9pw9J5XABmM9Q7QRjIYRQPaqad6YDA"
+    },
+    {
+      "case": "header-kid-off-curve",
+      "why": "header.kid does not decompress to a P-256 point",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.WQJgtZPFdX94wYT9W_MB9eSYCYguqjSuy_eOgDWSEf8RejGquo-uA-t2HOvdG6Wws0mTkdLLr5DE6yG68zkfLg"
+    },
+    {
+      "case": "segment-padding",
+      "why": "the signature segment carries base64 padding",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.OFVkQgi1iROvSests1mFOeDGH61i2kiuxc5dJIp1Y-NburLkWLbZiMsBHDDsLKe9GOmwWHRu-ZRCLLJOIoGK5Q=="
+    },
+    {
+      "case": "segment-trailing-bits",
+      "why": "the signature segment sets non-zero trailing bits",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.OFVkQgi1iROvSests1mFOeDGH61i2kiuxc5dJIp1Y-NburLkWLbZiMsBHDDsLKe9GOmwWHRu-ZRCLLJOIoGK5R"
+    },
+    {
+      "case": "four-segments",
+      "why": "the token has four segments",
+      "code": "seallink_challenge_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.OFVkQgi1iROvSests1mFOeDGH61i2kiuxc5dJIp1Y-NburLkWLbZiMsBHDDsLKe9GOmwWHRu-ZRCLLJOIoGK5Q.AA"
+    },
+    {
+      "case": "ttl-zero",
+      "why": "exp equals iat",
+      "code": "seallink_challenge_expired",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIwMDEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.fB4LmeZ5R5e_wn4ZKVr6VqjYJxYqQfV5EiqDG5OqQwZ4SwerTiN0hc3cPXibn6Y9vlQDn40MnfpjerO6vBOoDw"
+    },
+    {
+      "case": "ttl-inverted",
+      "why": "exp precedes iat",
+      "code": "seallink_challenge_expired",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIwMDA5LCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.aIoXtm4blkqM7wxxoRZqKuavSyILfesbLLfqLDpEe000lqsyeCs60d2CgKDgYOZRFfIVWf6pwf2dlcn5UaF4Ng"
+    },
+    {
+      "case": "ttl-over-max",
+      "why": "exp - iat is 86401 seconds",
+      "code": "seallink_challenge_expired",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MzA2NDExLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.je9S_tZNueNITfvvJ03RnShYeHzSZTBBIai-c_Mk5t1ZBXwciRolUn96f8sIDJ_aisERZeHjF0a3R7h1vyRw1A"
+    },
+    {
+      "case": "high-s-twin",
+      "why": "the signature is the high-S twin (r, n-s) of the valid one",
+      "code": "seallink_signature_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.OFVkQgi1iROvSests1mFOeDGH61i2kiuxc5dJIp1Y-OkRU0ap0kmeDT-488T01hCo_1KVTKopPCxjRh02eGabA"
+    },
+    {
+      "case": "flipped-bit",
+      "why": "one signature bit is flipped",
+      "code": "seallink_signature_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.OFVkQgi1iROvSests1mFOeDGH61i2kiuxc5dJIp1Y-NburLkWLbZiMoBHDDsLKe9GOmwWHRu-ZRCLLJOIoGK5Q"
+    },
+    {
+      "case": "wrong-key",
+      "why": "a valid low-S signature by another key over the same digest",
+      "code": "seallink_signature_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.H83ee5sns6E3MBte4TORZrHg7eaGRc13VC0_MgPojeQ3AfSi7PKCz9JUTQ20IkEsAS4ekWBbbpuDE8x7FgDs1w"
+    },
+    {
+      "case": "signature-63-bytes",
+      "why": "the signature is truncated to 63 bytes",
+      "code": "seallink_signature_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.OFVkQgi1iROvSests1mFOeDGH61i2kiuxc5dJIp1Y-NburLkWLbZiMsBHDDsLKe9GOmwWHRu-ZRCLLJOIoGK"
+    },
+    {
+      "case": "signature-65-bytes",
+      "why": "the signature has a 65th byte",
+      "code": "seallink_signature_invalid",
+      "token": "eyJhbGciOiJwMjU2Iiwia2lkIjoiMDJjNTExYjdiZTdmZjA1ZGJmODE4NGJiYmVmODQ2ZTI4MzU4NGNlNjg1ZmNmNDIxMmYwNWUwOGZmZGM0YTFhZGIyIiwidHlwIjoic2VhbGxpbmstaW52aXRlLzEifQ.eyJhdWQiOiJheGlsb29tLnJlbHV4LndvcmtzIiwiZGltZW5zaW9ucyI6WyJrbm93bGVkZ2UiLCJ0YXNrYm9hcmQiXSwiZXhwIjoxNzk1MjIzNjEwLCJpYXQiOjE3OTUyMjAwMTAsImlzcyI6ImlkL2ExZXhpcyIsImp0aSI6IjVmMWMwYTZlMmI5ZDRjN2E4ZTNmMWIyZDZjOWEwZTRmN2IxZDNjNWE5ZTJmNmI4ZDBjNGE3ZTFmM2I1ZDljMmEiLCJsZXZlbCI6IndyaXRlIiwibmV0d29yayI6Im1haW4iLCJwcm9qZWN0X2lkIjoicHJval8xMjMiLCJyb2xlIjoidXNlciIsInNpbmdsZV91c2UiOnRydWUsInRhcmdldF9uYW1lIjoiaWQvYTFleGlzLmF4aWxvb20tbGVhZCIsInR5cGUiOiJzZWFsbGluay1pbnZpdGUvMSJ9.OFVkQgi1iROvSests1mFOeDGH61i2kiuxc5dJIp1Y-NburLkWLbZiMsBHDDsLKe9GOmwWHRu-ZRCLLJOIoGK5QA"
+    }
+  ]
+}

@@ -15,16 +15,19 @@ import (
 )
 
 const (
-	seallinkAuthPubUsage    = "mac-keyvault [--json] seallink-auth pub <service>/<purpose> [--version N]"
-	seallinkAuthSignUsage   = "mac-keyvault [--json] seallink-auth sign <service>/<purpose> (--challenge FILE | --stdin | --network N --genesis HEX --service-id S --nonce HEX --issued-at UNIX --expires-at UNIX [--audience AUD] [--channel-binding HEX]) [--name NAME] [--version N] [--out FILE]"
-	seallinkAuthVerifyUsage = "mac-keyvault [--json] seallink-auth verify (--envelope FILE | --stdin) [--expected-pubkey HEX66] [--expected-service-id S] [--expected-name NAME] [--now UNIX]"
-	seallinkAuthUsage       = "mac-keyvault [--json] seallink-auth pub|sign|verify ...   (seallink-auth-challenge/1 with a dedicated auth key; see docs/seallink-auth.md)"
+	seallinkAuthPubUsage          = "mac-keyvault [--json] seallink-auth pub <service>/<purpose> [--version N]"
+	seallinkAuthSignUsage         = "mac-keyvault [--json] seallink-auth sign <service>/<purpose> (--challenge FILE | --stdin | --network N --genesis HEX --service-id S --nonce HEX --issued-at UNIX --expires-at UNIX [--audience AUD] [--channel-binding HEX]) [--name NAME] [--version N] [--out FILE]"
+	seallinkAuthVerifyUsage       = "mac-keyvault [--json] seallink-auth verify (--envelope FILE | --stdin) [--expected-pubkey HEX66] [--expected-service-id S] [--expected-name NAME] [--now UNIX]"
+	seallinkAuthSignInviteUsage   = "mac-keyvault [--json] seallink-auth sign-invite <service>/<purpose> (--invite FILE | --stdin) [--version N] [--max-ttl SEC] [--out FILE]"
+	seallinkAuthVerifyInviteUsage = "mac-keyvault [--json] seallink-auth verify-invite (--token FILE | --stdin) [--expected-pubkey HEX66] [--expected-iss NAME] [--expected-aud S] [--expected-project P] [--expected-target NAME] [--now UNIX] [--max-ttl SEC]"
+	seallinkAuthUsage             = "mac-keyvault [--json] seallink-auth pub|sign|verify|sign-invite|verify-invite ...   (seallink-auth-challenge/1 and seallink-invite/1 with a dedicated auth key; see docs/seallink-auth.md)"
 )
 
-// runSeallinkAuth dispatches seallink-auth pub, sign and verify.
+// runSeallinkAuth dispatches seallink-auth pub, sign, verify, sign-invite
+// and verify-invite.
 func runSeallinkAuth(args []string, out output) int {
 	if len(args) == 0 {
-		return out.fail(usagef("seallink-auth requires pub, sign or verify"))
+		return out.fail(usagef("seallink-auth requires pub, sign, verify, sign-invite or verify-invite"))
 	}
 	sub, rest := args[0], args[1:]
 	switch sub {
@@ -37,8 +40,14 @@ func runSeallinkAuth(args []string, out output) int {
 	case "verify":
 		out.command = "seallink-auth verify"
 		return runSeallinkAuthVerify(rest, out)
+	case "sign-invite":
+		out.command = "seallink-auth sign-invite"
+		return runSeallinkAuthSignInvite(rest, out)
+	case "verify-invite":
+		out.command = "seallink-auth verify-invite"
+		return runSeallinkAuthVerifyInvite(rest, out)
 	default:
-		return out.fail(usagef("unknown seallink-auth command %q; use pub, sign or verify", sub))
+		return out.fail(usagef("unknown seallink-auth command %q; use pub, sign, verify, sign-invite or verify-invite", sub))
 	}
 }
 
@@ -310,5 +319,175 @@ func runSeallinkAuthVerify(args []string, out output) int {
 	}
 	return out.success(result, func(w io.Writer) {
 		fmt.Fprintf(w, "verified: true service_id=%s name=%s auth_pubkey=%s\n", strconv.Quote(p.ServiceID), nameText, verified.AuthPubkey)
+	})
+}
+
+// inviteMaxTTL validates --max-ttl: 1..MaxInviteTTL seconds.
+func inviteMaxTTL(value int64) (int64, error) {
+	if value < 1 || value > seallinkauth.MaxInviteTTL {
+		return 0, usagef("--max-ttl must be 1..%d seconds, got %d", seallinkauth.MaxInviteTTL, value)
+	}
+	return value, nil
+}
+
+// runSeallinkAuthSignInvite signs a seallink-invite/1 draft into a compact
+// token with a dedicated auth key. The presence prompt names target,
+// aud/project_id, level, role and TTL for the exact signing digest.
+func runSeallinkAuthSignInvite(args []string, out output) int {
+	fs := flag.NewFlagSet("seallink-auth sign-invite", flag.ContinueOnError)
+	version := fs.Int("version", 0, "one generation; 0 selects the newest")
+	invitePath := fs.String("invite", "", "invite draft JSON file")
+	stdin := fs.Bool("stdin", false, "read the invite draft JSON from stdin")
+	maxTTLFlag := fs.Int64("max-ttl", seallinkauth.MaxInviteTTL, "largest admitted exp - iat in seconds (1..86400)")
+	outPath := fs.String("out", "", "write the compact token to a new file PATH")
+	positional, err := parseFlags(fs, args)
+	if err != nil {
+		return out.fail(err)
+	}
+	set := setFlags(fs)
+	if set["invite"] == *stdin {
+		return out.fail(usagef("exactly one of --invite FILE or --stdin is required"))
+	}
+	maxTTL, err := inviteMaxTTL(*maxTTLFlag)
+	if err != nil {
+		return out.fail(err)
+	}
+	addr, err := singleAddress(fs, positional, keyvault.KindKey, *version)
+	if err != nil {
+		return out.fail(err)
+	}
+	raw, err := readChallengeInput(*invitePath, *stdin)
+	if err != nil {
+		return out.fail(err)
+	}
+	draft, err := seallinkauth.ParseInviteDraft(raw)
+	if err != nil {
+		return out.fail(err)
+	}
+	// An --out path that already exists is refused before the presence
+	// prompt; writeOutFile still creates the file exclusively afterwards.
+	if *outPath != "" {
+		if _, err := os.Lstat(*outPath); err == nil {
+			return out.fail(usagef("--out %s already exists; choose a new path", *outPath))
+		}
+	}
+	manager, err := newManager()
+	if err != nil {
+		return out.fail(err)
+	}
+	// The presence prompt names the invite only for its exact digest;
+	// nothing is left behind for a later sign, success or failure.
+	defer func() { signDescription = nil }()
+	signed, err := seallinkauth.SignInvite(manager, addr, draft, seallinkauth.InviteSignOptions{
+		HasNow: true, Now: now().Unix(), MaxTTL: maxTTL,
+		OnDigest: func(digest []byte, _ seallinkauth.InvitePayload, description string) {
+			bound := append([]byte(nil), digest...)
+			signDescription = func(d []byte) string {
+				if bytes.Equal(d, bound) {
+					return description
+				}
+				return ""
+			}
+		},
+	})
+	if err != nil {
+		return out.fail(err)
+	}
+	digestHex := hex.EncodeToString(signed.Digest[:])
+	result := map[string]any{
+		"token": signed.Token, "header_jcs": string(signed.HeaderJCS), "payload_jcs": string(signed.PayloadJCS),
+		"digest": digestHex, "jti": signed.Payload.JTI, "auth_alg": seallinkauth.AuthAlg, "auth_pubkey": signed.AuthPubkey,
+		"signature": signed.Signature, "label": signed.Key.Label, "fingerprint": signed.Key.Fingerprint(),
+		"description": signed.Description, "normalized": signed.Normalized,
+	}
+	if *outPath != "" {
+		if err := writeOutFile(*outPath, []byte(signed.Token)); err != nil {
+			return out.fail(err)
+		}
+		result["out"] = *outPath
+		return out.success(result, func(w io.Writer) {
+			fmt.Fprintf(w, "signed %s %s with %s: wrote %d bytes to %s\n", seallinkauth.InviteType, digestHex, signed.Key.Label, len(signed.Token), *outPath)
+		})
+	}
+	return out.success(result, func(w io.Writer) { io.WriteString(w, signed.Token+"\n") })
+}
+
+// runSeallinkAuthVerifyInvite judges a compact invite token offline: it
+// never opens the vault, its lock or any store.
+func runSeallinkAuthVerifyInvite(args []string, out output) int {
+	fs := flag.NewFlagSet("seallink-auth verify-invite", flag.ContinueOnError)
+	tokenPath := fs.String("token", "", "compact invite token file")
+	stdin := fs.Bool("stdin", false, "read the compact invite token from stdin")
+	expectedPubkey := fs.String("expected-pubkey", "", "require this 66-hex compressed kid")
+	expectedIss := fs.String("expected-iss", "", "require this iss")
+	expectedAud := fs.String("expected-aud", "", "require this aud (service_id)")
+	expectedProject := fs.String("expected-project", "", "require this project_id")
+	expectedTarget := fs.String("expected-target", "", "require this target_name")
+	nowFlag := fs.Int64("now", 0, "Unix seconds; require iat <= now < exp")
+	maxTTLFlag := fs.Int64("max-ttl", seallinkauth.MaxInviteTTL, "largest admitted exp - iat in seconds (1..86400)")
+	positional, err := parseFlags(fs, args)
+	if err != nil {
+		return out.fail(err)
+	}
+	set := setFlags(fs)
+	switch {
+	case len(positional) != 0:
+		return out.fail(usagef("seallink-auth verify-invite takes no positional arguments (got %q)", positional[0]))
+	case set["token"] == *stdin:
+		return out.fail(usagef("exactly one of --token FILE or --stdin is required"))
+	case set["now"] && *nowFlag < 0:
+		return out.fail(usagef("--now must be non-negative Unix seconds"))
+	case set["expected-pubkey"]:
+		if _, err := seallinkauth.DecompressP256Pubkey(*expectedPubkey); err != nil {
+			return out.fail(usagef("--expected-pubkey: %v", err))
+		}
+	}
+	for _, f := range []string{"expected-iss", "expected-aud", "expected-project", "expected-target"} {
+		if set[f] && fs.Lookup(f).Value.String() == "" {
+			return out.fail(usagef("--%s must not be empty", f))
+		}
+	}
+	maxTTL, err := inviteMaxTTL(*maxTTLFlag)
+	if err != nil {
+		return out.fail(err)
+	}
+	raw, err := readChallengeInput(*tokenPath, *stdin)
+	if err != nil {
+		return out.fail(err)
+	}
+	// One trailing LF is file framing (sign-invite prints the token with
+	// one); the token itself must be the exact compact bytes.
+	raw = bytes.TrimSuffix(raw, []byte("\n"))
+	verified, err := seallinkauth.VerifyInvite(raw, seallinkauth.InviteVerifyOptions{
+		ExpectedPubkey: *expectedPubkey, ExpectedIss: *expectedIss, ExpectedAud: *expectedAud,
+		ExpectedProject: *expectedProject, ExpectedTarget: *expectedTarget,
+		HasNow: set["now"], Now: *nowFlag, MaxTTL: maxTTL,
+	})
+	if err != nil {
+		return out.failWith(map[string]any{"verified": false}, err)
+	}
+	p := verified.Payload
+	result := map[string]any{
+		"verified": true, "auth_alg": verified.Header.Alg, "auth_pubkey": verified.AuthPubkey,
+		"digest": hex.EncodeToString(verified.Digest[:]), "signature": verified.Signature, "jti": p.JTI, "network": p.Network,
+		"iss": p.Iss, "aud": p.Aud, "project_id": p.ProjectID, "level": p.Level, "role": p.Role,
+		"iat": p.Iat, "exp": p.Exp, "single_use": p.SingleUse,
+	}
+	if p.IssSub != "" {
+		result["iss_sub"] = p.IssSub
+	}
+	if p.TargetName != "" {
+		result["target_name"] = p.TargetName
+	}
+	if p.Dimensions != nil {
+		result["dimensions"] = p.Dimensions
+	}
+	targetText := p.TargetName
+	if targetText == "" {
+		targetText = "open"
+	}
+	return out.success(result, func(w io.Writer) {
+		fmt.Fprintf(w, "verified: true iss=%s target=%s aud=%s project_id=%s level=%s role=%s auth_pubkey=%s\n", p.Iss, targetText,
+			strconv.Quote(p.Aud), strconv.Quote(p.ProjectID), p.Level, p.Role, verified.AuthPubkey)
 	})
 }

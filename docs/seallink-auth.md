@@ -1,10 +1,13 @@
-# SealLink auth challenges
+# SealLink auth challenges and invites
 
 `mac-keyvault seallink-auth` signs `seallink-auth-challenge/1` objects
 (seallink-spec `v1.0.0-draft.16`, SPEC-01 wire and crypto, SPEC-03 §2 key
 roles and §5 foreign-service authentication) with a dedicated P-256 `auth`
 key, exports that key's compressed public key, and verifies signed envelopes
-offline. Only `auth_alg = "p256"` is produced and accepted; `bip340`,
+offline. It also signs and verifies `seallink-invite/1` compact tokens
+(seallink-sso SPEC-003) with the same key; see
+[Invites](#invites-seallink-invite1). Only `auth_alg = "p256"` is produced and
+accepted; `bip340`,
 `ed25519`, `ssh-ed25519` and the `fido2-*` algorithms are not part of this
 interface.
 
@@ -154,6 +157,125 @@ writes strings as literal UTF-8 and escapes only `"` and `\` (`<`, `>` and
 `&` stay literal). An envelope must be exactly these canonical bytes;
 `verify` accepts one trailing newline as file framing and nothing else.
 
+## Invites (`seallink-invite/1`)
+
+An invite lets a service admit another identity to a project. The issuer signs
+it with the dedicated auth key; role isolation, the two-step check of the key
+and the identity pin apply exactly as for challenges, with `payload.iss` in
+place of `payload.name`: on a key with `meta.seallink_name`, `iss` must equal
+the pin (`seallink_identity_mismatch` otherwise). An unpinned auth key signs any
+`iss`.
+
+### Commands
+
+Sign an invite draft and print the token:
+
+```sh
+mac-keyvault seallink-auth sign-invite a1exis/seallink-auth --invite invite.json [--max-ttl SEC] [--out FILE]
+```
+
+`--stdin` reads the draft from standard input instead; exactly one of
+`--invite FILE` and `--stdin` is required. `--max-ttl` (default and maximum
+`86400`, minimum `1`) bounds `exp - iat`. An invite whose `exp` the local clock
+has reached is refused before the key is opened. Without `--out` the token is
+printed followed by one newline. `--out FILE` must name a new path (checked
+before the prompt, then created exclusively with mode `0600`, no symlink
+followed); the file holds the token without a newline and the command prints
+`signed seallink-invite/1 <digest> with <label>: wrote <N> bytes to <FILE>`.
+`--json` returns `token`, `header_jcs`, `payload_jcs`, `digest`, `jti`,
+`auth_alg`, `auth_pubkey`, `signature` (128 hex), `label`, `fingerprint`,
+`description`, `normalized` and, with `--out`, `out`.
+
+Verify offline (no vault, lock or key store is opened):
+
+```sh
+mac-keyvault seallink-auth verify-invite --token invite.token \
+  [--expected-pubkey HEX66] [--expected-iss NAME] [--expected-aud S] \
+  [--expected-project P] [--expected-target NAME] [--now UNIX] [--max-ttl SEC]
+```
+
+One trailing newline is accepted as file framing; a second newline or a CRLF
+is refused. Text output is one line:
+`verified: true iss=<iss> target=<target_name|open> aud="<aud>" project_id="<project_id>" level=<level> role=<role> auth_pubkey=<kid>`.
+`--json` returns `verified`, `auth_alg`, `auth_pubkey`, `digest`, `signature`,
+`jti`, `network`, `iss`, `aud`, `project_id`, `level`, `role`, `iat`, `exp`,
+`single_use` and, when present, `iss_sub`, `target_name` and `dimensions`.
+An expected target does not match an open invite.
+
+Verifying a token proves only who signed it and what it says. Whether the
+issuer may grant it, whether `jti` was already redeemed or revoked, and the
+binding of `target_name` to the redeeming caller are the redeeming service's
+checks.
+
+### Presence prompt
+
+The Touch ID prompt reads
+
+```text
+mac-keyvault: seallink-invite <target_name|open> -> <aud>/<project_id> [<level>] <ttl> with <service>/<purpose> vN
+```
+
+with `[<level>+admin]` when `role` is `admin`, for example
+`mac-keyvault: seallink-invite id/a1exis.axiloom-lead -> axiloom.relux.works/proj_123 [write] 1h with a1exis/seallink-auth v1`.
+`<ttl>` is `exp - iat` written from the largest to the smallest non-zero unit
+with every unit in between: `45s`, `1m30s`, `30m`, `1h`, `1h30m`, `1h0m1s`,
+`24h`. Control, format and bidi characters are removed; a value that is left
+empty reads `<redacted>`. The description stays within 200 characters: a long
+target, `aud` or `project_id` is shortened with `...` (short fields keep their
+full text, long ones share the remaining space), while the frame, level, role
+and TTL always remain. The description is bound to the exact signing digest and
+cleared after the command.
+
+### Draft
+
+A draft is one JSON object (whitespace allowed) with the closed payload member
+set below. `type`, `jti`, `role` and `single_use` may be omitted: they become
+`seallink-invite/1`, 32 random bytes as 64 lowercase hex, `user` and `true`.
+Nothing else is filled in or repaired: an explicit `single_use: false`, an
+empty, unsorted or duplicated `dimensions` list and a `role` other than `user`
+or `admin` are refused (`seallink_challenge_invalid`), so the signed token is
+exactly what the draft says.
+
+### Token format
+
+```text
+<header_b64>.<payload_b64>.<sig_b64>
+```
+
+Each segment is unpadded base64url in its only canonical spelling (no `=`, no
+line breaks, zero trailing bits); the token is at most 8192 bytes. The header
+and payload are the exact canonical restricted JCS bytes of closed objects.
+
+Header: `{"alg":"p256","kid":"<auth_pubkey>","typ":"seallink-invite/1"}`;
+`kid` must decompress to a P-256 point.
+
+| Member | Rule |
+|---|---|
+| `type` | `seallink-invite/1` |
+| `network` | `main`, `regtest` or `<chain-slug>:<net>`, 4..64 characters |
+| `jti` | 64 lowercase hex |
+| `iss` | SealLink name of the issuer |
+| `iss_sub` | optional, 1..512 characters |
+| `aud` | target `service_id`, 1..255 characters |
+| `project_id` | 1..128 characters |
+| `level` | `read`, `write` or `admin` |
+| `role` | `user` or `admin` |
+| `dimensions` | optional, 1..64 strings of 1..128 characters, strictly ascending (byte order) |
+| `target_name` | optional SealLink name; absent for an open invite |
+| `iat`, `exp` | integers 0..2^53-1, `iat < exp <= iat + max-ttl` |
+| `single_use` | `true` |
+
+Strings exclude control characters U+0000..U+001F and U+007F..U+009F. The
+signing digest is `SHA256(SHA256(tag) || SHA256(tag) || ASCII(header_b64 "." payload_b64))`
+with `tag = "seallink-invite/1"`; the signature is 64-byte raw `r || s` with low
+S over that digest, without a second hash, encoded as the third segment. Every
+signed token is verified before it is printed.
+
+`internal/seallinkauth/testdata/invite_vectors.json` holds a golden token
+signed once with a discarded ephemeral key, with its header and payload JCS,
+digest, signature and prompt description, plus signed negative tokens with the
+refusal each must produce.
+
 ## Refusal codes
 
 All refusals exit 3 and carry a message and a hint.
@@ -161,11 +283,11 @@ All refusals exit 3 and carry a message and a hint.
 | Code | Meaning |
 |---|---|
 | `seallink_role_refused` | the key is not a dedicated auth key, or changed before signing |
-| `seallink_identity_mismatch` | `payload.name` differs from the pin, the pin is not a name, or `--expected-name` differs |
-| `seallink_pubkey_mismatch` | `auth_pubkey` is not the key's public key, or differs from `--expected-pubkey` |
-| `seallink_challenge_invalid` | parse, schema or signature-set violation, or `--expected-service-id` differs |
-| `seallink_challenge_expired` | window empty, inverted or over 120 s, or the clock is outside `[issued_at, expires_at)` |
-| `seallink_signature_invalid` | high-S, out-of-range or non-verifying signature |
+| `seallink_identity_mismatch` | `payload.name` or invite `iss` differs from the pin, the pin is not a name, or `--expected-name`, `--expected-iss` or `--expected-target` differs |
+| `seallink_pubkey_mismatch` | `auth_pubkey` or invite `kid` is not the key's public key, or differs from `--expected-pubkey` |
+| `seallink_challenge_invalid` | parse, schema, token or signature-set violation, or `--expected-service-id`, `--expected-aud` or `--expected-project` differs |
+| `seallink_challenge_expired` | window empty, inverted or over 120 s (challenge) or over `--max-ttl` (invite), or the clock is outside the window |
+| `seallink_signature_invalid` | high-S, out-of-range, not 64 bytes or non-verifying signature |
 
 ## Tests
 
@@ -175,5 +297,7 @@ MAC_KEYVAULT_SKIP_KEYCHAIN=1 go test -count=1 ./cmd/mac-keyvault -run TestSealli
 ```
 
 The tests use ephemeral in-memory keys and recording stores only. They include
-the upstream golden vector `d13-c2-auth-salted-p256-admit` from
+the invite golden and negative vectors
+(`internal/seallinkauth/testdata/invite_vectors.json`) and the upstream golden
+vector `d13-c2-auth-salted-p256-admit` from
 `vectors/security-conformance.json` (`internal/seallinkauth/testdata/vectors.json`).

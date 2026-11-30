@@ -502,6 +502,70 @@ func PresenceDescription(p ChallengePayload) string {
 	return prefix + string(serviceLabel) + " (" + string(name) + ") " + string(nonce)
 }
 
+// authGate is a described auth key that passed the role and identity gates
+// for one signed name, with the public key derived from its record.
+type authGate struct {
+	key        keyvault.Key
+	spki       []byte
+	derived    string
+	name       string
+	pinned     bool
+	signedName string
+	hint       string
+}
+
+// describeAuthKey describes addr and admits it only as a dedicated auth key
+// whose optional pin equals signedName (the payload member named field).
+func describeAuthKey(manager *keyvault.Manager, addr keyvault.Address, field, signedName, hint string) (authGate, error) {
+	key, err := manager.Describe(addr)
+	if err != nil {
+		return authGate{}, err
+	}
+	if err := ValidateAuthKeyRecord(key); err != nil {
+		return authGate{}, err
+	}
+	name, pinned, err := pinnedName(key.Label, key.Record.Meta)
+	if err != nil {
+		return authGate{}, err
+	}
+	if pinned && signedName != name {
+		return authGate{}, refuse(CodeIdentityMismatch, hint, "%s is pinned to %q; %s is %q", key.Label, name, field, signedName)
+	}
+	derived, err := CompressP256SPKI(key.SPKI)
+	if err != nil {
+		return authGate{}, refuse(CodeRoleRefused, hintRole, "%s has no readable P-256 public key: %v", key.Label, err)
+	}
+	return authGate{key: key, spki: append([]byte(nil), key.SPKI...), derived: derived, name: name, pinned: pinned,
+		signedName: signedName, hint: hint}, nil
+}
+
+// sign signs digest with exactly the described generation. Inside SignIfKey
+// the resolved key must still carry the described label and public key,
+// pass the role gate, and keep the identity pin that admitted signedName.
+func (g authGate) sign(manager *keyvault.Manager, addr keyvault.Address, digest [32]byte) (keyvault.SignResult, error) {
+	exact := addr
+	exact.Version = g.key.Record.Version
+	return manager.SignIfKey(exact, digest[:], func(resolved keyvault.ResolvedSigningKey) error {
+		if resolved.Label != g.key.Label || !bytes.Equal(resolved.SPKI, g.spki) {
+			return refuse(CodeRoleRefused, hintRole, "the key changed between describe and sign (%s); nothing was signed", resolved.Label)
+		}
+		if err := checkRole(viewOfResolved(resolved)); err != nil {
+			return err
+		}
+		resolvedName, resolvedPinned, err := pinnedName(resolved.Label, resolved.Meta)
+		if err != nil {
+			return err
+		}
+		if resolvedPinned != g.pinned || resolvedName != g.name || (resolvedPinned && g.signedName != resolvedName) {
+			return refuse(CodeIdentityMismatch, g.hint, "the identity pin of %s changed between describe and sign; nothing was signed", resolved.Label)
+		}
+		if again, err := CompressP256SPKI(resolved.SPKI); err != nil || again != g.derived {
+			return refuse(CodePubkeyMismatch, hintPubkey, "the public key of %s changed between describe and sign; nothing was signed", resolved.Label)
+		}
+		return nil
+	})
+}
+
 // PubKeyOutcome is the exported compressed public key of an auth key.
 type PubKeyOutcome struct {
 	Key        keyvault.Key
@@ -564,24 +628,11 @@ func SignChallenge(manager *keyvault.Manager, addr keyvault.Address, draft Chall
 	if opts.HasNow && (opts.Now < 0 || uint64(opts.Now) >= draft.ExpiresAt) {
 		return SignOutcome{}, refuse(CodeChallengeExpired, hintChallengeExpired, "challenge expired at %d (now %d)", draft.ExpiresAt, opts.Now)
 	}
-	key, err := manager.Describe(addr)
+	gate, err := describeAuthKey(manager, addr, "payload.name", draft.Name, hintIdentity)
 	if err != nil {
 		return SignOutcome{}, err
 	}
-	if err := ValidateAuthKeyRecord(key); err != nil {
-		return SignOutcome{}, err
-	}
-	name, pinned, err := pinnedName(key.Label, key.Record.Meta)
-	if err != nil {
-		return SignOutcome{}, err
-	}
-	if pinned && draft.Name != name {
-		return SignOutcome{}, refuse(CodeIdentityMismatch, hintIdentity, "%s is pinned to %q; payload.name is %q", key.Label, name, draft.Name)
-	}
-	derived, err := CompressP256SPKI(key.SPKI)
-	if err != nil {
-		return SignOutcome{}, refuse(CodeRoleRefused, hintRole, "%s has no readable P-256 public key: %v", key.Label, err)
-	}
+	key, derived := gate.key, gate.derived
 	if draft.AuthPubkey != "" && draft.AuthPubkey != derived {
 		return SignOutcome{}, refuse(CodePubkeyMismatch, hintPubkey, "draft auth_pubkey %s is not the public key %s of %s", draft.AuthPubkey, derived, key.Label)
 	}
@@ -599,28 +650,7 @@ func SignChallenge(manager *keyvault.Manager, addr keyvault.Address, draft Chall
 	if opts.OnDigest != nil {
 		opts.OnDigest(append([]byte(nil), digest[:]...), payload, description)
 	}
-	exact := addr
-	exact.Version = key.Record.Version
-	spki := append([]byte(nil), key.SPKI...)
-	signed, err := manager.SignIfKey(exact, digest[:], func(resolved keyvault.ResolvedSigningKey) error {
-		if resolved.Label != key.Label || !bytes.Equal(resolved.SPKI, spki) {
-			return refuse(CodeRoleRefused, hintRole, "the key changed between describe and sign (%s); nothing was signed", resolved.Label)
-		}
-		if err := checkRole(viewOfResolved(resolved)); err != nil {
-			return err
-		}
-		resolvedName, resolvedPinned, err := pinnedName(resolved.Label, resolved.Meta)
-		if err != nil {
-			return err
-		}
-		if resolvedPinned != pinned || resolvedName != name || (resolvedPinned && payload.Name != resolvedName) {
-			return refuse(CodeIdentityMismatch, hintIdentity, "the identity pin of %s changed between describe and sign; nothing was signed", resolved.Label)
-		}
-		if again, err := CompressP256SPKI(resolved.SPKI); err != nil || again != derived {
-			return refuse(CodePubkeyMismatch, hintPubkey, "the public key of %s changed between describe and sign; nothing was signed", resolved.Label)
-		}
-		return nil
-	})
+	signed, err := gate.sign(manager, addr, digest)
 	if err != nil {
 		return SignOutcome{}, err
 	}
