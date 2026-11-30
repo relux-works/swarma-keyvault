@@ -742,13 +742,20 @@ func (m *Manager) SignIf(addr Address, digest []byte, allow func() error) (SignR
 }
 
 // ResolvedSigningKey is a narrow public snapshot of the actual key selected
-// after normal signing policy checks. SPKI is owned by the snapshot; changing
-// it cannot alter the record or public key passed to the signing backend.
+// after normal signing policy checks. SPKI, Usages and Meta are owned by the
+// snapshot; changing them cannot alter the record or public key passed to the
+// signing backend. Label, Schema, Algorithm, Usages and Meta let a final gate
+// judge the role of the exact generation that signs, not an earlier lookup.
 type ResolvedSigningKey struct {
 	Address      Address
+	Label        string
+	Schema       int
+	Algorithm    string
 	Store        StoreKind
 	UserPresence bool
 	Extraction   string
+	Usages       []string
+	Meta         map[string]any
 	SPKI         []byte
 }
 
@@ -813,7 +820,9 @@ func (m *Manager) signIfKey(addr Address, digest []byte, allow func(ResolvedSign
 	if allow != nil {
 		view := ResolvedSigningKey{
 			Address: Address{Kind: key.Record.Kind, Service: key.Record.Service, Purpose: key.Record.Purpose, Version: key.Record.Version},
-			Store:   key.Record.Store, UserPresence: key.Record.UserPresence, Extraction: key.Record.Extraction,
+			Label:   key.Label, Schema: key.Record.Schema, Algorithm: key.Record.Algorithm,
+			Store: key.Record.Store, UserPresence: key.Record.UserPresence, Extraction: key.Record.Extraction,
+			Usages: append([]string(nil), key.Record.Usages...), Meta: cloneMeta(key.Record.Meta),
 			SPKI: append([]byte(nil), key.SPKI...),
 		}
 		if err := allow(view); err != nil {
@@ -848,6 +857,34 @@ func (m *Manager) signIfKey(addr Address, digest []byte, allow func(ResolvedSign
 		}
 	}
 	return result, nil
+}
+
+// cloneMeta deep-copies record meta so a gate cannot alias the stored map,
+// including nested JSON objects and arrays.
+func cloneMeta(meta map[string]any) map[string]any {
+	if meta == nil {
+		return nil
+	}
+	out := make(map[string]any, len(meta))
+	for k, v := range meta {
+		out[k] = cloneMetaValue(v)
+	}
+	return out
+}
+
+func cloneMetaValue(v any) any {
+	switch typed := v.(type) {
+	case map[string]any:
+		return cloneMeta(typed)
+	case []any:
+		out := make([]any, len(typed))
+		for i, item := range typed {
+			out[i] = cloneMetaValue(item)
+		}
+		return out
+	default:
+		return v
+	}
 }
 
 // PublicKeyFor resolves the address for verify: the key must carry a

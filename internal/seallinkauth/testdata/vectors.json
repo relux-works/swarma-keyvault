@@ -1,0 +1,36 @@
+{
+  "source": "seallink-spec v1.0.0-draft.16 vectors/security-conformance.json",
+  "case": "d13-c2-auth-salted-p256-admit",
+  "path": "cases[1077].inputs.challenge",
+  "envelope_jcs": "{\"payload\":{\"audience\":\"https://app.example.org/oidc\",\"auth_alg\":\"p256\",\"auth_pubkey\":\"0399e8c3c36081473b5d4e2400d426f5e375769905abe04cb46a48295e685386b6\",\"expires_at\":1795220070,\"genesis\":\"000000000062b72c5e2ceb45fbc8587e807c155b0da735e6483dfba2f0a9c770\",\"issued_at\":1795220010,\"name\":\"id/alice\",\"network\":\"main\",\"nonce\":\"3a92673deee38274cdbab2af9350b01ba69f21c5f9d51ec99bfdb6adc77f75fc\",\"service_id\":\"sso.example.org\",\"type\":\"seallink-auth-challenge/1\"},\"signatures\":{\"policy\":{\"alg\":\"p256\",\"m\":1,\"pks\":[\"0399e8c3c36081473b5d4e2400d426f5e375769905abe04cb46a48295e685386b6\"]},\"sigs\":[{\"pk\":\"0399e8c3c36081473b5d4e2400d426f5e375769905abe04cb46a48295e685386b6\",\"sig\":\"9a8c5f6de31a4aecc1529de8ffd96c4ba8ee138ab467dd388fde3fb80a02de1516c8aa26689d6ee75e193e16d76a31c471315414ee931463565a698f5758864c\"}]}}",
+  "envelope": {
+    "payload": {
+      "audience": "https://app.example.org/oidc",
+      "auth_alg": "p256",
+      "auth_pubkey": "0399e8c3c36081473b5d4e2400d426f5e375769905abe04cb46a48295e685386b6",
+      "expires_at": 1795220070,
+      "genesis": "000000000062b72c5e2ceb45fbc8587e807c155b0da735e6483dfba2f0a9c770",
+      "issued_at": 1795220010,
+      "name": "id/alice",
+      "network": "main",
+      "nonce": "3a92673deee38274cdbab2af9350b01ba69f21c5f9d51ec99bfdb6adc77f75fc",
+      "service_id": "sso.example.org",
+      "type": "seallink-auth-challenge/1"
+    },
+    "signatures": {
+      "policy": {
+        "alg": "p256",
+        "m": 1,
+        "pks": [
+          "0399e8c3c36081473b5d4e2400d426f5e375769905abe04cb46a48295e685386b6"
+        ]
+      },
+      "sigs": [
+        {
+          "pk": "0399e8c3c36081473b5d4e2400d426f5e375769905abe04cb46a48295e685386b6",
+          "sig": "9a8c5f6de31a4aecc1529de8ffd96c4ba8ee138ab467dd388fde3fb80a02de1516c8aa26689d6ee75e193e16d76a31c471315414ee931463565a698f5758864c"
+        }
+      ]
+    }
+  }
+}

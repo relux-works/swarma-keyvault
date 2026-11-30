@@ -66,3 +66,63 @@ func TestSignIfKeyNewestGeneration(t *testing.T) {
 		t.Fatal("generation gate was bypassed", err)
 	}
 }
+
+// The key-aware gate sees the resolved label, schema, algorithm, usages and
+// meta of the generation that signs, and mutating its usages, meta (nested
+// values included) or SPKI cannot alias the stored record: a second gate
+// observes the original values and the record still decodes unchanged.
+func TestSignIfKeyRoleSnapshotDoesNotAlias(t *testing.T) {
+	address := addr("resolved-role", 1)
+	store := newFakeStore(address.Label())
+	item := store.keys[address.Label()]
+	rec, problem := DecodeRecord(item.Tag)
+	if problem != "" {
+		t.Fatal(problem)
+	}
+	rec.Meta = map[string]any{"seallink_role": "auth", "seallink_name": "id/a1exis"}
+	item.Tag, _ = EncodeRecord(rec)
+	store.keys[address.Label()] = item
+	store.installSigner(t, address.Label())
+	manager := newTestManager(t, store)
+	digest := sha256.Sum256([]byte("resolved role fixture"))
+	check := func(key ResolvedSigningKey) {
+		t.Helper()
+		if key.Label != address.Label() || key.Schema != SchemaVersion || key.Algorithm != AlgorithmECP256 ||
+			len(key.Usages) != 2 || key.Usages[0] != "sign" || key.Usages[1] != "verify" ||
+			key.Meta["seallink_role"] != "auth" || key.Meta["seallink_name"] != "id/a1exis" || len(key.Meta) != 2 {
+			t.Fatalf("gate snapshot: %+v", key)
+		}
+	}
+	for round := 0; round < 2; round++ {
+		if _, err := manager.SignIfKey(address, digest[:], func(key ResolvedSigningKey) error {
+			check(key)
+			key.Usages[0] = "encrypt"
+			key.Meta["seallink_role"] = "grant"
+			key.Meta["injected"] = true
+			key.SPKI[0] ^= 1
+			return nil
+		}); err != nil {
+			t.Fatalf("round %d: %v", round, err)
+		}
+	}
+	stored, _ := DecodeRecord(store.keys[address.Label()].Tag)
+	if stored.Meta["seallink_role"] != "auth" || len(stored.Meta) != 2 || stored.Usages[0] != "sign" || len(store.signs) != 2 {
+		t.Fatalf("stored record aliased by the gate: %+v signs=%d", stored, len(store.signs))
+	}
+}
+
+// cloneMeta copies nested objects and arrays, so even a nested meta value
+// mutated through the gate snapshot leaves the source map untouched.
+func TestCloneMetaDeep(t *testing.T) {
+	source := map[string]any{"a": map[string]any{"b": "c"}, "l": []any{"x", map[string]any{"y": "z"}}}
+	clone := cloneMeta(source)
+	clone["a"].(map[string]any)["b"] = "mutated"
+	clone["l"].([]any)[0] = "mutated"
+	clone["l"].([]any)[1].(map[string]any)["y"] = "mutated"
+	if source["a"].(map[string]any)["b"] != "c" || source["l"].([]any)[0] != "x" || source["l"].([]any)[1].(map[string]any)["y"] != "z" {
+		t.Fatalf("cloneMeta aliased its source: %+v", source)
+	}
+	if cloneMeta(nil) != nil {
+		t.Fatal("nil meta must stay nil")
+	}
+}

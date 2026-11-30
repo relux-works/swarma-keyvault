@@ -292,6 +292,17 @@ refuses before reservation and network submission. Use or release after enrollme
 requires a separate accepted contract. This is not an installed registration or signing
 interface. The existing `nostr` and `agent-nostr` command families remain separate.
 
+## SealLink auth challenges
+
+`mac-keyvault seallink-auth pub|sign|verify` exports the compressed public key
+of a dedicated P-256 `auth` key, signs `seallink-auth-challenge/1` objects with
+it and verifies signed envelopes offline. Only keys with purpose
+`seallink-auth[-suffix]` and `meta seallink_role=auth` sign; every other key
+refuses before any prompt. Read [SealLink auth challenges](docs/seallink-auth.md)
+for key creation, commands, the wire format and refusal codes. Focused tests:
+`MAC_KEYVAULT_SKIP_KEYCHAIN=1 go test -count=1 ./internal/seallinkauth` and
+`MAC_KEYVAULT_SKIP_KEYCHAIN=1 go test -count=1 ./cmd/mac-keyvault -run TestSeallinkAuth`.
+
 ## Nostr keys
 
 `mac-keyvault nostr` provides secp256k1 list/describe, public x-only hex or
