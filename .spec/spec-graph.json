@@ -1,0 +1,1097 @@
+{
+  "schema": "axiloom-spec-graph/v2",
+  "project_id": "proj_wy7xr6tx2oikyikrxumg67lcte",
+  "project_slug": "vaultward",
+  "project_name": "Vaultward",
+  "board_seq": 534,
+  "stats": {
+    "total_nodes": 52,
+    "by_type": {
+      "axiom": 1,
+      "conformance": 11,
+      "spec": 40
+    },
+    "by_state": {
+      "accepted": 52
+    },
+    "support_edges": 90
+  },
+  "nodes": [
+    {
+      "key": "AXIOM-001",
+      "entity_id": "ent_qigan6s3vcs7xj2qaegsmjnhqi",
+      "type": "axiom",
+      "title": "Vaultward owner authority and evidence",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 1,
+      "rev_id": "rev_xa7lxddnwzhnbo27kahb7vuw3q",
+      "depth": 0,
+      "file": "specs/AXIOM-001.md"
+    },
+    {
+      "key": "SPEC-001",
+      "entity_id": "ent_qsoe3ky7n5ud65ag7axqzgan6u",
+      "type": "spec",
+      "title": "SPEC-001: Founder product scope and authority boundaries",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 4,
+      "rev_id": "rev_t3wtpcp653avrqlmcrvqi6t7mm",
+      "depth": 1,
+      "file": "specs/SPEC-001.md"
+    },
+    {
+      "key": "SPEC-002",
+      "entity_id": "ent_mnxqf7ovro3mjhij37hubrku2m",
+      "type": "spec",
+      "title": "SPEC-002: P-256 custody, records and generation-bound signer",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_zeptxg2xcykbk43qaghabjde5i",
+      "depth": 2,
+      "file": "specs/SPEC-002.md"
+    },
+    {
+      "key": "SPEC-003",
+      "entity_id": "ent_tmkrqtpe3tagb6ajhv2zilt7ce",
+      "type": "spec",
+      "title": "SPEC-003: Certificate canonical representation and local lifecycle primitives",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_upfmfdosstxvnsc6l7wb4oehy4",
+      "depth": 2,
+      "file": "specs/SPEC-003.md"
+    },
+    {
+      "key": "SPEC-004",
+      "entity_id": "ent_t7yoc3puwaoivgyn3yruixd3zu",
+      "type": "spec",
+      "title": "SPEC-004: Deferred weak and email identity grant profiles",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_kwfuumwdnvmavjpinh7b4i7f5m",
+      "depth": 2,
+      "file": "specs/SPEC-004.md"
+    },
+    {
+      "key": "SPEC-005",
+      "entity_id": "ent_q4e2yvtnoto6a45ytg2rxk6wae",
+      "type": "spec",
+      "title": "SPEC-005: New-key SSH bridge, confirmation and namespace audit",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 4,
+      "rev_id": "rev_7new37nhubnx5pnwldvc32pp64",
+      "depth": 3,
+      "file": "specs/SPEC-005.md"
+    },
+    {
+      "key": "SPEC-006",
+      "entity_id": "ent_liligqet4upvzh5yefmhg4cmim",
+      "type": "spec",
+      "title": "SPEC-006: kek-1 broker, code identity and service custody",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_2j56t3luwke4cqwoncwjr2epwm",
+      "depth": 3,
+      "file": "specs/SPEC-006.md"
+    },
+    {
+      "key": "SPEC-007",
+      "entity_id": "ent_2z7oqknhrk7dkxxnv5cyl22gv4",
+      "type": "spec",
+      "title": "SPEC-007: Legacy Nostr BIP-340 custody and public verification",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_f7vgdcxbam3ozbhqhn5w754fky",
+      "depth": 3,
+      "file": "specs/SPEC-007.md"
+    },
+    {
+      "key": "SPEC-008",
+      "entity_id": "ent_z4qidiyz6i6aziir7w2xyiwfj4",
+      "type": "spec",
+      "title": "SPEC-008: Typed repository owner issuance and exact review",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_m6deecmvculu76eipvreqnkymy",
+      "depth": 3,
+      "file": "specs/SPEC-008.md"
+    },
+    {
+      "key": "SPEC-009",
+      "entity_id": "ent_ljjaoyxb6qjhtwdwohhk7oepoq",
+      "type": "spec",
+      "title": "SPEC-009: Exact UTF-8 owner-document review and signing",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_a3kg5ebcuaz6xx2tvnhbcdwq3u",
+      "depth": 3,
+      "file": "specs/SPEC-009.md"
+    },
+    {
+      "key": "SPEC-010",
+      "entity_id": "ent_ijnqlz7klbfrlk3qixmgfld7x4",
+      "type": "spec",
+      "title": "SPEC-010: Future repository-bound reproducible release signer",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_3xfan2l5n42i7qoxo35hk6yexm",
+      "depth": 3,
+      "file": "specs/SPEC-010.md"
+    },
+    {
+      "key": "SPEC-011",
+      "entity_id": "ent_ouibb2zymyccpfs4cm6mhthor4",
+      "type": "spec",
+      "title": "SPEC-011: Parked certificate-pinned key-access idea",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_7oxxk3j24gfindnwkxs6zc6n74",
+      "depth": 3,
+      "file": "specs/SPEC-011.md"
+    },
+    {
+      "key": "SPEC-012",
+      "entity_id": "ent_xsok2lgztfiqcy65mfxwo6axsq",
+      "type": "spec",
+      "title": "SPEC-012: Always-local grant store, agent facade, sync provider and audit architecture",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_piwnn2jew5i43jl6kattvalwqe",
+      "depth": 3,
+      "file": "specs/SPEC-012.md"
+    },
+    {
+      "key": "SPEC-013",
+      "entity_id": "ent_rvvagehsxrpn6gas6zjl5gmb6y",
+      "type": "spec",
+      "title": "SPEC-013: Manager-issued agent Nostr identity enrollment",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_3xo4wrfs34uzpyb3fbyg5jjvqm",
+      "depth": 4,
+      "file": "specs/SPEC-013.md"
+    },
+    {
+      "key": "SPEC-014",
+      "entity_id": "ent_no2byzn2maqufrt5ies5t6yimy",
+      "type": "spec",
+      "title": "SPEC-014: Attended dual-purpose mnemonic recovery and seed release",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_4lrj6yhgntqynxwvmb7u7swu3m",
+      "depth": 4,
+      "file": "specs/SPEC-014.md"
+    },
+    {
+      "key": "SPEC-015",
+      "entity_id": "ent_r4cfip3ddzxuaya5x4hukr3tny",
+      "type": "spec",
+      "title": "SPEC-015: Local repository mediation, durable holds and provider observations",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_pkfvzmjtoa6x44hhrehsr5gahe",
+      "depth": 4,
+      "file": "specs/SPEC-015.md"
+    },
+    {
+      "key": "SPEC-016",
+      "entity_id": "ent_jvapkehi7j3aul4zoexxaenvgu",
+      "type": "spec",
+      "title": "SPEC-016: Multi-use grant wire and cross-platform issuance r8.2",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_zdjmo3donr4fxkir2ynmjxho3q",
+      "depth": 4,
+      "file": "specs/SPEC-016.md"
+    },
+    {
+      "key": "SPEC-017",
+      "entity_id": "ent_ldstpecg5touekymsjyzsiaedu",
+      "type": "spec",
+      "title": "SPEC-017: Root-grants storage ACL allowlist and qualification",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_wwhwsfr4i566ncymcgf3wo5c5m",
+      "depth": 5,
+      "file": "specs/SPEC-017.md"
+    },
+    {
+      "key": "SPEC-018",
+      "entity_id": "ent_juh4b6i77itxowdr3k2uhz2ulq",
+      "type": "spec",
+      "title": "SPEC-018: Application-key a2a original-event verification and execution",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_cdiyqodh24neosgowht7ir4qvy",
+      "depth": 5,
+      "file": "specs/SPEC-018.md"
+    },
+    {
+      "key": "SPEC-019",
+      "entity_id": "ent_ap3mmlwuv3awk4wddt4qlviube",
+      "type": "spec",
+      "title": "SPEC-019: Namecoin process2 paired custody and native transaction review",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_3bpyacm7iq2vxvla3bmbkvf4fq",
+      "depth": 5,
+      "file": "specs/SPEC-019.md"
+    },
+    {
+      "key": "SPEC-020",
+      "entity_id": "ent_o5mlfll2tgqfidcu5gmssdzz3m",
+      "type": "spec",
+      "title": "SPEC-020: Owner-authorized agent registration and request-key enrollment proposal",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_ydgcizj54aadqau7ncuskkzfhm",
+      "depth": 5,
+      "file": "specs/SPEC-020.md"
+    },
+    {
+      "key": "SPEC-021",
+      "entity_id": "ent_6xfjpael7x5wsx7kkxp3gvnncy",
+      "type": "spec",
+      "title": "SPEC-021: Protected Nostr delegation contract and receiver seam",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_rkuav3ws7xsfdokxcddudcnatq",
+      "depth": 5,
+      "file": "specs/SPEC-021.md"
+    },
+    {
+      "key": "SPEC-022",
+      "entity_id": "ent_dqgfirh54vlxz2uhpnyccumt5u",
+      "type": "spec",
+      "title": "SPEC-022: Reusable per-purpose seed utility and explicitly configured grant owner",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_urilqhcs4kvsq65mkcwcwcxdvq",
+      "depth": 5,
+      "file": "specs/SPEC-022.md"
+    },
+    {
+      "key": "SPEC-023",
+      "entity_id": "ent_4rwar2qfvxclh7m3avx6upbs7m",
+      "type": "spec",
+      "title": "SPEC-023: Multi-use receiver, revocation continuity and replay accounting",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_sq7p4z57y3jmyo3d5ger3agszq",
+      "depth": 6,
+      "file": "specs/SPEC-023.md"
+    },
+    {
+      "key": "SPEC-024",
+      "entity_id": "ent_6kbioeeaj6cu2o2zf7ecquruem",
+      "type": "spec",
+      "title": "SPEC-024: Reviewed signing session and authenticated transport handoff",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_uv6jn2va6lbkwkbmvmn7joezra",
+      "depth": 6,
+      "file": "specs/SPEC-024.md"
+    },
+    {
+      "key": "SPEC-025",
+      "entity_id": "ent_lqvatmrenltdip5cotpqamyn6i",
+      "type": "spec",
+      "title": "SPEC-025: Namecoin protected journal, exclusion and sole-principal adoption",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_yyywlqewxnmycjzsyov5hdih74",
+      "depth": 6,
+      "file": "specs/SPEC-025.md"
+    },
+    {
+      "key": "SPEC-026",
+      "entity_id": "ent_v3qmotyeepteae5vjl75chmnf4",
+      "type": "spec",
+      "title": "SPEC-026: Namecoin lab exact JSON projections and trust-contract receipt windows",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_f5tqk5aoplsnpgdyfmzhpngzx4",
+      "depth": 6,
+      "file": "specs/SPEC-026.md"
+    },
+    {
+      "key": "SPEC-027",
+      "entity_id": "ent_whlhsobxotke3hcp4q5ubv6tnu",
+      "type": "spec",
+      "title": "SPEC-027: Encrypted messaging sender proof and external agent host effect qualification",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_th4urthndf2kpbxvzaqyyaqp34",
+      "depth": 6,
+      "file": "specs/SPEC-027.md"
+    },
+    {
+      "key": "SPEC-028",
+      "entity_id": "ent_nmo765gy2givsuxs4ik5kuokw4",
+      "type": "spec",
+      "title": "SPEC-028: Touch-ID-only P-256 protected grant root successor",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_j5luedbqktpx253bmwt7ai6mpu",
+      "depth": 6,
+      "file": "specs/SPEC-028.md"
+    },
+    {
+      "key": "SPEC-029",
+      "entity_id": "ent_rodq4cgagkgwrqaugj36gf7dky",
+      "type": "spec",
+      "title": "SPEC-029: Same-mnemonic third root-grants leaf and typed private operations",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_iyckdnhmkhfv2l6ylaaphul3nq",
+      "depth": 6,
+      "file": "specs/SPEC-029.md"
+    },
+    {
+      "key": "SPEC-030",
+      "entity_id": "ent_oovqr4nvyyxjl6nk7ba7464pce",
+      "type": "spec",
+      "title": "SPEC-030: Linux Ed25519 evidence and application-source composition",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_nbq4xvmazk6aobohckvgabmlrq",
+      "depth": 7,
+      "file": "specs/SPEC-030.md"
+    },
+    {
+      "key": "SPEC-031",
+      "entity_id": "ent_fwylyarysn5gqkwrqgtesg3vw4",
+      "type": "spec",
+      "title": "SPEC-031: Publisher original-message admission and private-entry fence",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_jnf22d7fl7rkzcatrqpn5vjzcu",
+      "depth": 7,
+      "file": "specs/SPEC-031.md"
+    },
+    {
+      "key": "SPEC-032",
+      "entity_id": "ent_6vbe3imoeaot6ldwab23bs64j4",
+      "type": "spec",
+      "title": "SPEC-032: One-year owner authority design on external cross-signing master identity",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_m3yh2qr5chzlgjpbu4xi2fa46y",
+      "depth": 7,
+      "file": "specs/SPEC-032.md"
+    },
+    {
+      "key": "SPEC-033",
+      "entity_id": "ent_mlyrij76tgglpelckvbg7pdmae",
+      "type": "spec",
+      "title": "SPEC-033: Dedicated child-rights issuer under separate macOS user",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_ytsrjlxq63h2ypk2btqdqxnamq",
+      "depth": 7,
+      "file": "specs/SPEC-033.md"
+    },
+    {
+      "key": "SPEC-034",
+      "entity_id": "ent_2fcdmdvsxuzk6nd562whxx445i",
+      "type": "spec",
+      "title": "SPEC-034: Pending root trust-contract countersign successor",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_5i2lhkhaszgugd3txp6pcbnaqu",
+      "depth": 7,
+      "file": "specs/SPEC-034.md"
+    },
+    {
+      "key": "SPEC-035",
+      "entity_id": "ent_mse2rzjzrw3tua5sqjgygwhwum",
+      "type": "spec",
+      "title": "SPEC-035: Bounded verification view, atomic plans and final admission fence",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_zldnvgfbtgftftuf7iemiztygi",
+      "depth": 8,
+      "file": "specs/SPEC-035.md"
+    },
+    {
+      "key": "SPEC-036",
+      "entity_id": "ent_7pvhekwfwrv67u2x3sdmdg6chi",
+      "type": "spec",
+      "title": "SPEC-036: Open child-grant v4 source and host/custody integration register",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_wwyf27tgjxhqu73exjkwzwb2jq",
+      "depth": 8,
+      "file": "specs/SPEC-036.md"
+    },
+    {
+      "key": "SPEC-037",
+      "entity_id": "ent_nolehfqdxqeocsywpuy7jz6dhu",
+      "type": "spec",
+      "title": "SPEC-037: Deferred owner-grant artifact signing after child issuer",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_lazac7wy6teexzcz6oezkzkh2y",
+      "depth": 8,
+      "file": "specs/SPEC-037.md"
+    },
+    {
+      "key": "SPEC-038",
+      "entity_id": "ent_uf5sx6kbuo23wzuev7bx6zamfa",
+      "type": "spec",
+      "title": "SPEC-038: Conformance, confinement, native qualification and release hygiene",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_xkxc4eelrtc6wtzebyutjsqdsi",
+      "depth": 9,
+      "file": "specs/SPEC-038.md"
+    },
+    {
+      "key": "SPEC-039",
+      "entity_id": "ent_k2a4axjnxgoshtfo5pdirlttny",
+      "type": "spec",
+      "title": "SPEC-039: SealLink auth-challenge/1 dedicated auth-key signing and role isolation",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_2nlnaia7yjlluoix476lmsszwe",
+      "depth": 3,
+      "file": "specs/SPEC-039.md"
+    },
+    {
+      "key": "SPEC-040",
+      "entity_id": "ent_mpankaiwrhcw5adzohgrbjfriu",
+      "type": "spec",
+      "title": "SPEC-040: SealLink WYSIWYS Touch ID single-use invite signing (seallink-invite/1)",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_p3lrpi3o4iuybnoon24i3edce4",
+      "depth": 4,
+      "file": "specs/SPEC-040.md"
+    },
+    {
+      "key": "CONF-001",
+      "entity_id": "ent_7r34q3yydcpg3kvop4yvxisiwq",
+      "type": "conformance",
+      "title": "CONF-001: VaultWard seallink-auth-challenge/1 Conformance Vectors",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_nbmtezzbzvjza6rlfmpf7f7geu",
+      "depth": 4,
+      "file": "specs/CONF-001.md"
+    },
+    {
+      "key": "CONF-002",
+      "entity_id": "ent_ajpmw2kcem2gs3eqpk7rt6uhfa",
+      "type": "conformance",
+      "title": "CONF-002: VaultWard seallink-invite/1 WYSIWYS Conformance Vectors",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_itkr3wlylwu72vd32vgiq2asi4",
+      "depth": 5,
+      "file": "specs/CONF-002.md"
+    },
+    {
+      "key": "CONF-003",
+      "entity_id": "ent_zyum2hoicyp7hjnn3hvztwuqoe",
+      "type": "conformance",
+      "title": "CONF-003: P-256 Custody, signer-1 Protocol \u0026 SSH Agent Conformance Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 3,
+      "rev_id": "rev_zcquo7puf765rj5pskmilyqcr4",
+      "depth": 4,
+      "file": "specs/CONF-003.md"
+    },
+    {
+      "key": "CONF-004",
+      "entity_id": "ent_7ch5yuze5msucniwmgo5quwcem",
+      "type": "conformance",
+      "title": "CONF-004: Certificate Codecs, Local Mediation \u0026 a2a G2 Conformance Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_h33wj544foj6efxsvxq56dwura",
+      "depth": 6,
+      "file": "specs/CONF-004.md"
+    },
+    {
+      "key": "CONF-005",
+      "entity_id": "ent_ixgzo56qk3plho3ga7nmtn6h4e",
+      "type": "conformance",
+      "title": "CONF-005: kek-1 Broker Envelope, Audit Chain \u0026 Code-Identity Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_7ikm3yoicc5fsvowtc2fme7n5y",
+      "depth": 4,
+      "file": "specs/CONF-005.md"
+    },
+    {
+      "key": "CONF-006",
+      "entity_id": "ent_pf2rueutlkvnhf2qmhsnr2qose",
+      "type": "conformance",
+      "title": "CONF-006: Dual-Purpose Mnemonic Recovery, Seed \u0026 Root-Grants Leaf Vectors",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_x2frqr4vi542bjioqtyzfglnnq",
+      "depth": 7,
+      "file": "specs/CONF-006.md"
+    },
+    {
+      "key": "CONF-007",
+      "entity_id": "ent_6iq2zd7xjxqapddciuxgl5ryhe",
+      "type": "conformance",
+      "title": "CONF-007: Multi-Use Grant r8.2 \u0026 Linux Verification View Interop Corpus",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_6jjgohq6rct7czsottkpwt454u",
+      "depth": 9,
+      "file": "specs/CONF-007.md"
+    },
+    {
+      "key": "CONF-008",
+      "entity_id": "ent_a26ieg4rbxic4nwgp4ctvdp2ti",
+      "type": "conformance",
+      "title": "CONF-008: Namecoin process2, Protected Journal \u0026 Lab Projection Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_e2l65vyzlby3fzxy7fo2ufn4fu",
+      "depth": 7,
+      "file": "specs/CONF-008.md"
+    },
+    {
+      "key": "CONF-009",
+      "entity_id": "ent_vkew3fj7shveqyjldp7gc2ot2i",
+      "type": "conformance",
+      "title": "CONF-009: Nostr BIP-340 \u0026 Agent-Nostr Enrollment Conformance Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_5ntj6obrvsfng2qpsb5k3glntu",
+      "depth": 5,
+      "file": "specs/CONF-009.md"
+    },
+    {
+      "key": "CONF-010",
+      "entity_id": "ent_upakqeryh3hmp6hqfgo3ffjuru",
+      "type": "conformance",
+      "title": "CONF-010: Root-Grants Storage ACL Allowlist \u0026 KVQP1 Qualification Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_bzgs24fc73d7vlgrl5jlohpcsu",
+      "depth": 6,
+      "file": "specs/CONF-010.md"
+    },
+    {
+      "key": "CONF-011",
+      "entity_id": "ent_5pmj66vvgwodljwwt5hx5va6yq",
+      "type": "conformance",
+      "title": "CONF-011: Root Trust-Contract v2 Countersign Carrier Conformance Suite",
+      "state": "accepted",
+      "support_state": "supported",
+      "rev_no": 2,
+      "rev_id": "rev_6jwb5vat7zb5mh6kmsdcl32f7y",
+      "depth": 8,
+      "file": "specs/CONF-011.md"
+    }
+  ],
+  "edges": [
+    {
+      "source": "AXIOM-001",
+      "target": "SPEC-001",
+      "kind": "supports"
+    },
+    {
+      "source": "AXIOM-001",
+      "target": "SPEC-005",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-001",
+      "target": "SPEC-002",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-001",
+      "target": "SPEC-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-001",
+      "target": "SPEC-004",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-001",
+      "target": "SPEC-010",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-001",
+      "target": "SPEC-012",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-001",
+      "target": "SPEC-020",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-001",
+      "target": "SPEC-027",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-001",
+      "target": "SPEC-033",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-001",
+      "target": "SPEC-039",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "CONF-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-005",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-006",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-007",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-008",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-009",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-010",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-011",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-019",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-020",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-028",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-031",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-038",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-002",
+      "target": "SPEC-039",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-003",
+      "target": "CONF-004",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-003",
+      "target": "SPEC-008",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-003",
+      "target": "SPEC-012",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-003",
+      "target": "SPEC-026",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-005",
+      "target": "CONF-003",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-006",
+      "target": "CONF-005",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-007",
+      "target": "CONF-009",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-007",
+      "target": "SPEC-013",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-007",
+      "target": "SPEC-014",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "CONF-004",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "SPEC-015",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "SPEC-016",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "SPEC-018",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-008",
+      "target": "SPEC-024",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-010",
+      "target": "SPEC-037",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-013",
+      "target": "CONF-009",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-013",
+      "target": "SPEC-020",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-013",
+      "target": "SPEC-021",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-014",
+      "target": "CONF-006",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-014",
+      "target": "SPEC-017",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-014",
+      "target": "SPEC-019",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-014",
+      "target": "SPEC-022",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-014",
+      "target": "SPEC-029",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-015",
+      "target": "CONF-004",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-015",
+      "target": "SPEC-018",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-016",
+      "target": "CONF-007",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-016",
+      "target": "SPEC-021",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-016",
+      "target": "SPEC-023",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-016",
+      "target": "SPEC-024",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-016",
+      "target": "SPEC-030",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-017",
+      "target": "CONF-010",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-017",
+      "target": "SPEC-029",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-017",
+      "target": "SPEC-038",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-018",
+      "target": "CONF-004",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-018",
+      "target": "SPEC-023",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-018",
+      "target": "SPEC-024",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-018",
+      "target": "SPEC-027",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-019",
+      "target": "CONF-008",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-019",
+      "target": "SPEC-025",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-019",
+      "target": "SPEC-026",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-020",
+      "target": "SPEC-036",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-021",
+      "target": "SPEC-028",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-022",
+      "target": "CONF-006",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-023",
+      "target": "CONF-007",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-023",
+      "target": "SPEC-030",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-023",
+      "target": "SPEC-031",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-023",
+      "target": "SPEC-035",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-025",
+      "target": "CONF-008",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-025",
+      "target": "SPEC-038",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-026",
+      "target": "CONF-008",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-026",
+      "target": "SPEC-034",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-027",
+      "target": "SPEC-032",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-029",
+      "target": "CONF-006",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-029",
+      "target": "SPEC-033",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-029",
+      "target": "SPEC-034",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-030",
+      "target": "CONF-007",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-030",
+      "target": "SPEC-035",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-033",
+      "target": "SPEC-036",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-033",
+      "target": "SPEC-037",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-034",
+      "target": "CONF-011",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-035",
+      "target": "CONF-007",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-035",
+      "target": "SPEC-038",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-039",
+      "target": "CONF-001",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-039",
+      "target": "SPEC-040",
+      "kind": "supports"
+    },
+    {
+      "source": "SPEC-040",
+      "target": "CONF-002",
+      "kind": "supports"
+    }
+  ]
+}
